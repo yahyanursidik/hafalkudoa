@@ -1,5 +1,12 @@
-/* Hallmark · macrostructure: Ecosystem Index · theme: studied-DNA (source: user reference images) · tone: playful, calm, child-first · anchor hue: Hafalku green */
+/* Andika reads easily for beginners, Fredoka carries titles, Scheherazade New
+   keeps every Arabic mark apart. All three are free under the SIL Open Font License. */
+@import "@fontsource/andika/latin-400.css";
+@import "@fontsource/andika/latin-700.css";
+@import "@fontsource/fredoka/latin-600.css";
+@import "@fontsource/scheherazade-new/arabic-400.css";
+
 :root {
+  /* Pages for adults: calm paper */
   --color-paper: oklch(97% 0.012 88);
   --color-paper-raised: oklch(99% 0.006 88);
   --color-ink: oklch(20% 0.025 72);
@@ -10,27 +17,40 @@
   --color-on-accent: oklch(98% 0.008 88);
   --color-active-surface: oklch(91% 0.035 151);
   --color-reading-surface: oklch(95% 0.012 88);
-  --color-source-surface: oklch(93% 0.014 88);
-  --color-help-surface: oklch(91% 0.045 230);
   --color-practice-surface: oklch(93% 0.065 88);
-  --color-review-surface: oklch(91% 0.045 151);
-  --color-home-highlight: oklch(86% 0.13 88);
-  --color-home-sky: oklch(83% 0.09 230);
-  --color-home-rose: oklch(88% 0.07 18);
-  --color-home-leaf: oklch(85% 0.07 151);
-  --color-control-surface: oklch(96% 0.016 88);
-  --color-control-active: oklch(89% 0.048 151);
-  --color-help-ink: oklch(32% 0.065 230);
-  --color-help-active: oklch(85% 0.065 230);
   --color-practice-ink: oklch(33% 0.06 70);
-  --color-practice-active: oklch(88% 0.09 88);
-  --color-review-ink: oklch(30% 0.055 151);
-  --color-review-active: oklch(85% 0.065 151);
+  --color-danger: oklch(45% 0.15 30);
   --color-focus: oklch(43% 0.12 229);
-  --color-shadow: oklch(20% 0.025 72 / 10%);
-  --font-sans: "Segoe UI", system-ui, sans-serif;
-  --font-display: Georgia, Cambria, "Times New Roman", serif;
-  --font-arabic: Tahoma, Arial, serif;
+
+  /* Screens for children: the house and its weather */
+  --child-ink: #14323b;
+  --child-soft-ink: #45606a;
+  --child-surface: #ffffff;
+  --child-paper: #fffaf0;
+  --child-edge: #c9dfe8;
+  --sky-high: #8fcff1;
+  --sky-low: #dff3fc;
+  --wall: #fff3dc;
+  --roof: #dd5230;
+  --roof-deep: #b93a1a;
+  --grass: #6fbd82;
+  --grass-deep: #4b9a60;
+  --lamp: #ffd23f;
+  --lamp-soft: #ffe79a;
+  --lamp-off: #d6cdb6;
+  --lamp-deep: #dca61a;
+  --action: #0d4b50;
+  --right: #15632f;
+
+  /* Each part of a doa keeps one colour and one shape on every screen. */
+  --part-1: #15632f;
+  --part-2: #f46622;
+  --part-3: #216ee1;
+  --part-4: #a92b8c;
+
+  --font-sans: "Andika", "Scheherazade New", system-ui, sans-serif;
+  --font-display: "Fredoka", "Andika", system-ui, sans-serif;
+  --font-arabic: "Scheherazade New", "Andika", serif;
   --space-2xs: 0.25rem;
   --space-xs: 0.5rem;
   --space-sm: 0.75rem;
@@ -38,24 +58,20 @@
   --space-lg: 1.5rem;
   --space-xl: 2rem;
   --space-2xl: 3rem;
-  --space-page-section: clamp(var(--space-2xl), 8vw, 4.5rem);
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
+  --text-sm: 0.9375rem;
   --text-base: 1rem;
   --text-lg: 1.25rem;
   --text-2xl: 1.75rem;
   --text-3xl: 2.25rem;
-  --text-arabic: 2rem;
-  --text-arabic-lg: 3.2rem;
-  --text-arabic-xl: 4.2rem;
-  --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
-  --radius-pill: 999px;
-  --rule-1: 1px;
+  --radius-xl: 1.5rem;
   --dur-fast: 120ms;
   --dur-standard: 180ms;
+  --dur-slow: 420ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Lands softly past its mark, like a light switch or a closing lid. */
+  --ease-settle: cubic-bezier(0.34, 1.5, 0.64, 1);
 }

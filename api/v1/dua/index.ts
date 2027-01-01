@@ -1,11 +1,11 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { ApiRequest, ApiResponse } from "../../../src/api/http.js";
 
 import { requestId } from "../../../src/api/request.js";
 import { listCatalogue, parseAudience } from "../../../src/content/catalogue.js";
 import { AppError, describeError, toErrorResponse } from "../../../src/lib/errors.js";
 import { logger } from "../../../src/lib/logger.js";
 
-export default async function handler(request: VercelRequest, response: VercelResponse): Promise<void> {
+export default async function handler(request: ApiRequest, response: ApiResponse): Promise<void> {
   const id = requestId(request);
   try {
     if (request.method !== "GET") {

@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { ApiRequest, ApiResponse } from "../../src/api/http.js";
 
 import { checkHealth } from "../../src/api/health.js";
 import { requestId } from "../../src/api/request.js";
@@ -17,7 +17,7 @@ function optionalDatabase(): { query: (query: string) => Promise<unknown> } | un
   }
 }
 
-export default async function handler(request: VercelRequest, response: VercelResponse): Promise<void> {
+export default async function handler(request: ApiRequest, response: ApiResponse): Promise<void> {
   const id = requestId(request);
 
   try {

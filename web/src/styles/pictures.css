@@ -1,0 +1,174 @@
+/*
+ * Pictures and their motion.
+ *
+ * A picture only moves when it is the thing to look at: the suggested one
+ * (.is-moving), or one under a finger or pointer (inside .wakes). It never moves
+ * for someone who asked their device for less motion. Everything here is
+ * transform and opacity, so an old phone keeps up.
+ */
+.picture {
+  block-size: 100%;
+  display: block;
+  inline-size: 100%;
+  overflow: visible;
+}
+
+.picture-definitions {
+  block-size: 0;
+  inline-size: 0;
+  position: absolute;
+}
+
+/* ---------- Lamps: 0 off, 1 glowing, 2 bright ---------- */
+
+.picture-dusk {
+  fill: #12303b;
+  opacity: 0.18;
+  pointer-events: none;
+  transition: opacity 900ms var(--ease-out);
+}
+
+.lamp-shade,
+.lamp-bulb {
+  fill: var(--lamp-off);
+  transition: fill 500ms var(--ease-out);
+}
+
+.lamp-glow {
+  opacity: 0;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.4);
+  transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-settle);
+}
+
+.picture[data-lamp="1"] .picture-dusk { opacity: 0.06; }
+.picture[data-lamp="1"] .lamp-shade { fill: var(--lamp-soft); }
+.picture[data-lamp="1"] .lamp-bulb { fill: #fff8dc; }
+.picture[data-lamp="1"] .lamp-glow { opacity: 0.4; transform: scale(0.72); }
+
+.picture[data-lamp="2"] .picture-dusk { opacity: 0; }
+.picture[data-lamp="2"] .lamp-shade { fill: var(--lamp); }
+.picture[data-lamp="2"] .lamp-bulb { fill: #fff8dc; }
+.picture[data-lamp="2"] .lamp-glow { opacity: 0.62; transform: scale(1); }
+
+/* The room that calls stands in daylight, even before its lamp is lit. */
+.is-suggested .picture-dusk { opacity: 0.05; }
+
+/* What only makes sense while moving stays out of a still picture. */
+.mv-gift-light,
+.mv-shine { opacity: 0; }
+.mv-ripple { opacity: 0.45; }
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) :is(.mv-sway, .mv-sway-low, .mv-pop, .mv-milk, .mv-lid, .mv-gift-light, .mv-puff, .mv-beat, .mv-ripple, .mv-splash, .mv-hop, .mv-step, .mv-float, .mv-rain, .mv-steam, .mv-drip, .mv-leaf, .mv-shine, .mv-bump, .mv-flash) {
+    transform-box: fill-box;
+  }
+
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-sway { animation: mv-sway 4.8s ease-in-out infinite alternate; transform-origin: 50% 0; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-sway-low { animation: mv-sway 4.2s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-pendant { animation: mv-pendant 5s ease-in-out infinite alternate; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-drift { animation: mv-drift 14s ease-in-out infinite alternate; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-float { animation: mv-float 5s ease-in-out infinite alternate; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-steam { animation: mv-steam 3.3s ease-in-out infinite; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-spin-slow { animation: mv-turn 26s linear infinite; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-sunbeam { animation: mv-sunbeam 5s ease-in-out infinite alternate; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-ring { animation: mv-ring 4s ease-in-out infinite; transform-origin: 50px 60px; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-page { animation: mv-page 5.5s cubic-bezier(0.5, 0, 0.4, 1) infinite; transform-origin: 92px 140px; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-beat { animation: mv-beat 2.4s ease-in-out infinite; transform-origin: center; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-pop { animation: mv-pop 3.6s var(--ease-settle) infinite; transform-origin: 50% 100%; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-lid { animation: mv-lid 3.6s var(--ease-settle) infinite; transform-origin: 10% 100%; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-gift-light { animation: mv-gift-light 3.6s ease-in-out infinite; transform-origin: 50% 100%; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-teeter { animation: mv-teeter 1.8s ease-in-out infinite alternate; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-puff { animation: mv-puff 1.8s ease-in-out infinite; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-minute { animation: mv-turn 8s linear infinite; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-hour { animation: mv-turn 96s linear infinite; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-flow { animation: mv-flow 700ms linear infinite; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-ripple { animation: mv-ripple 2s ease-out infinite; transform-origin: center; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-splash { animation: mv-splash 1s ease-out infinite; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-drip { animation: mv-drip 2.8s ease-in infinite; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-door { animation: mv-door 5.5s ease-in-out infinite; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-door-wide { animation: mv-door-wide 5s ease-in-out infinite alternate; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-step { animation: mv-step 4.5s ease-out infinite backwards; transform-origin: center; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-hop { animation: mv-hop 3.2s var(--ease-in-out) infinite; transform-origin: 50% 100%; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-milk { animation: mv-milk 2.6s ease-in-out infinite alternate; transform-origin: center; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-shine { animation: mv-shine 3.4s ease-in-out infinite; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-bell { animation: mv-bell 2.6s ease-in-out infinite; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-wheel { animation: mv-turn 900ms linear infinite; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-bump { animation: mv-bump 620ms ease-in-out infinite alternate; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-road { animation: mv-road 900ms linear infinite; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-rain { animation: mv-rain 1.1s linear infinite; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-nod { animation: mv-nod 2.6s ease-in-out infinite alternate; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-bend { animation: mv-bend 2.3s ease-in-out infinite alternate; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-leaf { animation: mv-leaf 3.2s linear infinite; transform-origin: center; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-wind { animation: mv-wind 3.2s ease-in-out infinite; }
+  /* One slow glow every seven seconds: far below any rate that could harm. */
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-flash { animation: mv-flash 7s ease-in-out infinite; }
+}
+
+@keyframes mv-sway { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
+@keyframes mv-pendant { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+@keyframes mv-drift { from { transform: translateX(-9px); } to { transform: translateX(13px); } }
+@keyframes mv-float { from { transform: translateY(-1.5px); } to { transform: translateY(2px); } }
+@keyframes mv-steam {
+  0% { opacity: 0; transform: translateY(9px) scaleY(0.8); }
+  35%, 60% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-12px) scaleY(1.1); }
+}
+@keyframes mv-turn { to { transform: rotate(360deg); } }
+@keyframes mv-sunbeam { from { opacity: 0.28; } to { opacity: 0.5; } }
+@keyframes mv-ring {
+  0%, 62%, 100% { transform: rotate(0); }
+  66%, 74%, 82% { transform: rotate(-7deg); }
+  70%, 78%, 86% { transform: rotate(7deg); }
+}
+@keyframes mv-page {
+  0%, 30% { transform: scaleX(1); }
+  52% { transform: scaleX(0.02) skewY(-7deg); }
+  74%, 100% { transform: scaleX(-1); }
+}
+@keyframes mv-beat { 0%, 50%, 100% { transform: scale(1); } 25% { transform: scale(1.14); } }
+@keyframes mv-pop { 0%, 100% { transform: translateY(0) scaleY(1); } 45% { transform: translateY(-9px) scaleY(1.1) rotate(3deg); } }
+@keyframes mv-lid { 0%, 55%, 100% { transform: none; } 72%, 84% { transform: translateY(-11px) rotate(-8deg); } }
+@keyframes mv-gift-light { 0%, 55%, 100% { opacity: 0; transform: scaleY(0.2); } 72%, 84% { opacity: 0.95; transform: none; } }
+@keyframes mv-teeter { from { transform: rotate(-9deg); } to { transform: rotate(4deg); } }
+@keyframes mv-puff { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes mv-flow { to { stroke-dashoffset: -17; } }
+@keyframes mv-ripple { from { opacity: 0.95; transform: scale(0.3); } to { opacity: 0; transform: scale(1.5); } }
+@keyframes mv-splash {
+  0% { opacity: 0; transform: translateY(6px); }
+  40% { opacity: 1; transform: translateY(-7px); }
+  100% { opacity: 0; transform: translateY(4px); }
+}
+@keyframes mv-drip {
+  0% { opacity: 0; transform: translateY(-4px) scaleY(0.5); }
+  30% { opacity: 1; transform: none; }
+  70% { opacity: 1; transform: translateY(24px); }
+  76%, 100% { opacity: 0; transform: translateY(26px); }
+}
+@keyframes mv-door { 0%, 12%, 88%, 100% { transform: none; } 42%, 62% { transform: scaleX(0.34); } }
+@keyframes mv-door-wide { from { transform: scaleX(0.86); } to { transform: scaleX(1.06); } }
+@keyframes mv-step { 0% { opacity: 0; transform: scale(0.5); } 9%, 78% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes mv-hop {
+  0%, 62%, 100% { transform: none; }
+  72% { transform: translateY(-7px) rotate(-2deg); }
+  82% { transform: scaleY(0.96); }
+}
+@keyframes mv-milk { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@keyframes mv-shine { 0%, 100% { opacity: 0; transform: translateX(-4px); } 45% { opacity: 1; } 80% { opacity: 0; transform: translateX(34px); } }
+@keyframes mv-bell { 0%, 100% { transform: rotate(0); } 15%, 45% { transform: rotate(13deg); } 30%, 60% { transform: rotate(-13deg); } 75% { transform: rotate(6deg); } }
+@keyframes mv-bump { from { transform: translateY(0); } to { transform: translateY(-2.2px); } }
+@keyframes mv-road { to { stroke-dashoffset: 60; } }
+@keyframes mv-rain { from { opacity: 0; transform: translate(4px, -12px); } 25%, 70% { opacity: 1; } to { opacity: 0; transform: translate(-9px, 27px); } }
+@keyframes mv-nod { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+@keyframes mv-bend { from { transform: rotate(1deg); } to { transform: rotate(9deg); } }
+@keyframes mv-leaf {
+  0% { opacity: 0; transform: translate(-30px, 0) rotate(-20deg); }
+  15%, 80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(95px, -18px) rotate(250deg); }
+}
+@keyframes mv-wind { 0%, 100% { opacity: 0.15; transform: translateX(-16px); } 50% { opacity: 0.9; transform: translateX(10px); } }
+@keyframes mv-flash { 0%, 70%, 100% { opacity: 0.55; } 82% { opacity: 1; } }

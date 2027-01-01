@@ -1,24 +1,35 @@
 {
   "name": "Hafalku Doa",
   "short_name": "Hafalku",
-  "description": "Belajar dan menghafal doa harian bersama pendamping.",
+  "description": "Rumah untuk belajar doa harian bersama pendamping, untuk anak PAUD dan SD awal.",
   "lang": "id",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#f9f8f3",
-  "theme_color": "#f9f8f3",
+  "orientation": "any",
+  "background_color": "#fefefe",
+  "theme_color": "#8fcff1",
+  "categories": [
+    "education",
+    "kids"
+  ],
   "icons": [
     {
-      "src": "/brand/doaku-logo.png",
-      "sizes": "1254x1254",
+      "src": "/brand/ikon-192.png",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/brand/doaku-logo.png",
-      "sizes": "1254x1254",
+      "src": "/brand/ikon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/ikon-tepi-512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     }

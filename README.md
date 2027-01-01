@@ -1,8 +1,12 @@
-# Doa & Dzikir Anak API
+# Doa & Dzikir Anak (Hafalku Doa)
 
-B0 backend foundation built with TypeScript, Vercel Functions, Neon PostgreSQL, and Zod.
+A web app that helps young children learn everyday doa with a companion, at two levels: PAUD (3–6) and SD awal (6–9).
+React in the browser; TypeScript, Vercel Functions, Neon PostgreSQL, and Zod behind it. Product rules and the decisions
+behind them are in [00-README.md](00-README.md).
 
 ## Setup
+
+Requires Node.js 22.22 or newer.
 
 1. Copy `.env.example` to `.env` and set a Neon `DATABASE_URL`.
 2. Install dependencies with `npm install`.
@@ -19,24 +23,38 @@ The health endpoint always returns `200` once the shipped catalogue loads, and r
 - `npm run build`
 - `npm run db:migrate`
 
-This foundation now includes the B1 content schema. It still intentionally has no audio support or audio endpoints.
+`tsc` comes from TypeScript 7 (`@typescript/native`). The package named `typescript`
+is an alias to TypeScript 6 on purpose: typescript-eslint still needs the compiler API
+that version 7 does not ship. Drop the alias once typescript-eslint supports 7.
 
-## Frontend shell (F0)
+There are no audio endpoints on purpose: a companion's recording never leaves the device.
 
-The child-facing React shell lives in `web/`. It uses Refine Core 5 only as a headless application layer; routing and UI are custom rather than a Refine admin interface.
+## Web app
+
+The app lives in `web/`. It is plain React with React Router, without an admin framework or an animation library. Its doa
+come from one file that ships with the app.
 
 - `npm run dev:web` starts the Vite development server.
-- `npm run build:web` creates the production frontend bundle.
+- `npm run build:web` creates the production bundle in `dist/web`.
 
-F0 provides only the responsive app shell and routes for Beranda, Hafalan, Murajaah, Doa, and Saya. It contains no audio UI, API integration, or religious content fixtures.
+| Folder | What it holds |
+|---|---|
+| `web/src/app` | addresses, page guard, scroll memory, reload after an update |
+| `web/src/child` | the house, its rooms, and the PAUD and SD awal lesson steps |
+| `web/src/companion` | recording studio, children, settings, catalogue, reader |
+| `web/src/content` | the rules, free of any browser code and covered by tests: paths, steps, scheduling, familiar words |
+| `web/src/illustrations` | six places and 23 pictures, drawn as SVG |
+| `web/src/voice` | recording, storage, and playback |
+| `web/src/styles` | tokens, styles, and every motion |
+| `web/offline` | the service worker, and the build step that lists its files |
 
 ## Public doa catalogue
 
-The public API exposes only `ACTIVE` doa at `GET /api/v1/dua` and `GET /api/v1/dua/:id`. The React catalogue at `/doa` reads only those internal routes, shows 12 entries at a time, and validates every detail response for Arabic, Latin, translation, and source before rendering it.
+The public API exposes only `ACTIVE` doa at `GET /api/v1/dua` and `GET /api/v1/dua/:id`. The web app reads the same items from the shipped bundle and checks that every one has its Arabic, Latin, translation, and source before rendering anything. The companion's catalogue at `/doa` shows 12 entries at a time.
 
 The current production import has 225 public items. eQuran IDs 42 and 144 remain excluded because the observed upstream payload has mandatory fields empty: Latin and translation for 42; source/reference for 144.
 
-`vercel.json` builds the Vite bundle into `dist/web` and rewrites only non-`/api` browser routes to the SPA entry. API requests continue to resolve through the serverless functions under `/api`.
+`vercel.json` builds the Vite bundle into `dist/web` and rewrites only non-`/api` browser routes to the SPA entry. API requests continue to resolve through the serverless functions under `/api`. Files under `/assets` carry their version in their name, so they are cached for a year, and a missing one answers `404`. A page left open during a deploy then reloads itself once instead of reading HTML as code.
 
 ## Content review workflow
 
@@ -59,14 +77,22 @@ to each ACTIVE item:
 `dua_chunks` stores memorisation chunks as offsets into the canonical Arabic
 string plus the matching Latin words. The Arabic text is never re-spaced.
 
+Word counts differ between the two scripts ("الْحَمْدُ لِلَّهِ الَّذِي" is one Latin word), so
+`src/content/transliteration.ts` lines them up by their consonants, and
+`src/content/chunking.ts` picks the stops: at a pause where there is one, never
+after a word that leans on the next, and never between "laa" and its "illaa".
+The stops are a teaching aid and still need a reviewer's eye.
+
 Both tables are fully derived and safe to rebuild:
 
 - `npm run doa:curate` — dry run, prints the plan per chapter
 - `npm run doa:curate-apply` — rebuild `dua_curation`
 - `npm run doa:chunks` — rebuild `dua_chunks`
+- `npm run doa:rechunk` — rebuild only the chunks inside the shipped bundle, no
+  database needed; run `doa:chunks` too before the next `doa:export`
 - `npm run doa:curation-report` — coverage per audience
 
-Current plan: 131 KIDS, 43 FAMILY, 51 ADULT across 44 chapters, 848 chunks.
+Current plan: 131 KIDS, 43 FAMILY, 51 ADULT across 44 chapters, 1053 chunks.
 
 Rules are keyword-based and deterministic, so a re-run after a sync is a
 reviewable diff. Manual reviewer overrides are not supported yet — an override
@@ -141,61 +167,77 @@ Neon and `DATABASE_URL` is not required to run the deployment. Neon is only
 needed by the authoring commands (`doa:sync`, `doa:curate-apply`, `doa:chunks`,
 `doa:export`), which run from a developer machine.
 
-## MVP: belajar dan menghafal
+## Rumah Doa
 
-The app now covers one full loop a child and a companion can use daily.
+A companion picks a level once. After that the child moves through a place instead of a menu: house → room → doa.
 
-**Beranda** offers exactly one next thing — a review that is due, the next doa
-on the path, or the catalogue when the path is done — plus the day's count
-against the target. No competing calls to action.
+**House** (`/`) — six places on one screen. At most one of them invites: a review that is due, or else the next doa on
+the path. Once the day's target is met, nothing invites (`web/src/content/today.ts`).
 
-**Hafalan** (`/hafalan/:id`) is the memorisation round, built on the stored
-chunks:
+**Room** (`/ruang/:place`) — the doa of that place as picture frames, each with its lamp.
 
-1. *Baca bersama* — the whole doa, read together
-2. *Potong* — one chunk at a time, each added only when the previous is fluent
-3. *Coba dari ingatan* — everything hidden, tap a chunk to peek
-4. The child answers "sudah lancar" or "belum lancar"; a round where most
-   chunks were peeked pre-selects "belum" so the honest answer is the easy one
+**Lesson** (`/hafalan/:id`) — one step per screen. Which steps appear depends on how well the doa sits
+(`web/src/content/lesson-flow.ts`):
 
-Chunks are offsets into the canonical Arabic, so a stage only decides how much
-of the stored text is shown. Nothing is rewritten.
+| | New, or not recalled yet | Recalled before | Memorised |
+|---|---|---|---|
+| PAUD | listen three times, when, same words or meaning, can you, lamp | listen once, when, can you, lamp | can you, lamp |
+| SD awal | start, tap for the meaning, match, less help, how was it, lamp | match, less help, how was it, lamp | less help, how was it, lamp |
 
-**Ulangi** (`/murajaah`) schedules by recall: 1, 2, 4, 7, 15, then 30 days.
-"Belum lancar" is never a penalty — it simply brings the doa back tomorrow.
-Three recalls in a row count as memorised.
+The two paths, 12 doa each, are in `web/src/content/lessons.ts`: place, picture, short label, and the sentence that says
+when a doa is read. For SD awal the translation is cut to match the chunks. Joined together the cuts must equal the
+catalogue translation letter for letter, and a test fails when they do not.
 
-**Reading aids** (Arabic size, Latin, large Latin, meaning, colour guidance,
-focus mode) are shared, grouped controls on both the reader and the round, and
-they write straight to the saved settings. A child who needs larger Arabic sets
-it once and it holds for the next doa and the next day. Latin placement is
-reader-only, since a round shows one chunk at a time.
+### Scheduling
 
-New readers start with visible, large Latin. Existing reading preferences remain
-unchanged. The catalogue includes a search for titles, groups, curated chapters,
-and tags within the selected audience.
+Three answers, and none of them is a penalty (`web/src/content/progress.ts`):
 
-**Aku** (`/saya`) is the companion space: what the child has memorised, is
-learning, and owes today; the daily target; the default reading settings
-(Arabic size, Latin, translation); removing one doa's record; and a confirmed
-reset.
+- **Lancar** — back after 1, 2, 4, 7, 15, then 30 days. Only the first "lancar" of a day counts.
+- **Sedikit lupa** — back tomorrow, and the count stays where it was.
+- **Masih perlu bantuan** — back tomorrow, and the count starts again.
+
+Three "lancar" on different days, with no "masih perlu bantuan" in between, count as memorised. A doa's lamp glows after
+its first practice and shines once it is memorised. Forgetting can dim a lamp, never turn it off.
+
+### Companion area
+
+`/pendamping` opens by holding the lock for about a second. A keyboard or a screen reader opens it at once.
+
+- **Rekam suara** — one take per doa, with a tap at every new part. "Dengar" then plays that voice and lights the part
+  being said. Without a recording, the words light up one by one for the companion to read aloud. There is no synthetic
+  voice, no speech recognition, and no scoring.
+- **Anak dan jenjang** — several children, each with their own level, notes, and settings.
+- **Pengaturan** — daily target, Arabic size, and removing data.
+- **Semua doa** — the whole catalogue with search, and a reader with Latin large, small, or hidden, Latin above or below
+  the Arabic, the meaning, colour guidance, and focus mode. The source is always on the page.
+
+### Pictures and motion
+
+Pictures answer "when is this doa read?" with objects and places only. All motion is CSS, with React's
+`<ViewTransition>` between pages, and it stops when the device asks for reduced motion. The letters are Andika,
+Scheherazade New, and Fredoka under the SIL Open Font License (`web/public/lisensi-huruf.txt`) and ship with the app.
 
 ### Privacy
 
-Progress lives in `localStorage` under one key, `hafalku.progress.v1`. There is
-no account and nothing leaves the device. If storage is unavailable, the app
-says so in the companion space and stays fully usable — only the record is lost
-when the tab closes.
+Names, notes, and settings live in `localStorage` under `hafalku.progress.v2`, and recordings in the IndexedDB database
+`hafalku-suara`. There is no account and nothing leaves the device. A record from 0.2 (`hafalku.progress.v1`) is carried
+over on the first visit. If storage is unavailable, the app says so in the companion area and stays fully usable — only
+the record is lost when the tab closes.
+
+On iPhone and iPad an app on the home screen has its own storage, apart from the browser, and a browser tab can lose its
+data after a week without a visit. The app therefore asks a companion there to add it to the home screen first.
 
 ### Offline
 
-`web/public/sw.js` precaches the shell, the catalogue bundle, and the icon.
-Hashed build assets and the bundle are served cache-first; markup and code are
-network-first, so a new deploy is picked up as soon as there is a connection.
-With `manifest.webmanifest` the app installs to a phone home screen.
+`npm run build:web` writes `sw.js` from `web/offline/worker.js`, with a version and the list of every file in that build.
+One visit stores them all, so every page opens without a signal, including pages that were never opened before. Each
+build has its own cache, and the older one is removed when the new one takes over.
 
-The service worker only registers in a production build, so `npm run dev:web`
-is never served from a stale cache.
+Pages ask the network first and open from the cache when it stays silent for 3 seconds. The catalogue opens from the
+cache and is refreshed behind it, so a corrected doa reaches installed devices on a later visit.
+
+With `manifest.webmanifest` the app installs to a phone home screen. The service worker only registers in a production
+build, so `npm run dev:web` is never served from a stale cache.
 
 ## Releases and versioning
 
