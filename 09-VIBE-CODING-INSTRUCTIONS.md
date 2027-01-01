@@ -3,6 +3,8 @@
 ## Prinsip
 Jangan membangun seluruh aplikasi sekaligus. Satu fase = baca dokumen → inspect repo → plan → implement → lint → typecheck → tests → build → review scope.
 
+Prompt 1–10 adalah catatan pembangunan pertama. Sejak keputusan 1 Januari 2027 di `00-README.md`, Refine tidak dipakai lagi dan rekaman suara pendamping boleh ada. Untuk pekerjaan baru, aturan di `10-AGENTS.md` yang berlaku.
+
 ## Prompt 0 — Read First
 ```txt
 Read:
@@ -15,7 +17,7 @@ Read:
 - 11-ANTI-SLOP-UI.md
 
 Do not code yet.
-Summarize product goal, learning model, mandatory content fields, source-reference rule, no-audio constraint, API architecture, and MVP boundaries.
+Summarize product goal, learning model, mandatory content fields, source-reference rule, sound rule, API architecture, and MVP boundaries.
 ```
 
 ## Prompt 1 — Backend Foundation
@@ -110,10 +112,10 @@ No AI. No audio. No streak. No leaderboard.
 ## Mandatory Review Prompt
 ```txt
 Review the current active phase only.
-Check scope creep, missing source/reference, missing translation, Latin-only possibility, direct eQuran browser calls, religious content rewrites, accidental audio, child UX, accessibility, anti-slop, security, test gaps.
+Check scope creep, missing source/reference, missing translation, Latin-only possibility, direct eQuran browser calls, religious content rewrites, synthetic speech or uploaded recordings, child UX, accessibility, anti-slop, security, test gaps.
 Fix only concrete issues.
 Then run lint/typecheck/tests/build and return a short Delivery Gate report.
 ```
 
 ## Definition of Done
-Lint pass, typecheck pass, tests pass, build pass, no critical TODO, no audio, source-reference preserved, no scope creep.
+Lint pass, typecheck pass, tests pass, build pass, no critical TODO, no sound except companion recordings, source-reference preserved, no scope creep.

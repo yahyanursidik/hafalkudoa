@@ -1,7 +1,8 @@
 import { resolve } from "node:path";
-import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import type { ApiRequest, ApiResponse } from "../src/api/http.js";
+import { offlineApp } from "./offline/plugin.js";
 
 function localApiPlugin(): Plugin {
   return {
@@ -51,7 +52,7 @@ function localApiPlugin(): Plugin {
           },
         });
 
-        await handlerModule.default(localRequest as VercelRequest, localResponse as VercelResponse);
+        await handlerModule.default(localRequest as ApiRequest, localResponse as ApiResponse);
       });
     },
   };
@@ -67,7 +68,7 @@ export default defineConfig(({ command, mode }) => {
 
   return {
     root: "web",
-    plugins: [react(), localApiPlugin()],
+    plugins: [react(), localApiPlugin(), offlineApp()],
     build: {
       outDir: "../dist/web",
       emptyOutDir: true,

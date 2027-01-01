@@ -2,10 +2,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   duaBundleUrl,
   duaPageCount,
-  fetchActiveDuaDetail,
-  fetchActiveDuaList,
-  fetchDuaChapters,
+  loadDuaBundle,
   paginateDua,
+  peekDuaBundle,
   publicDuaDetailSchema,
   publicDuaListItemSchema,
   resetDuaBundleCache,
@@ -77,22 +76,20 @@ describe("static catalogue bundle", () => {
   it("reads the catalogue from the shipped file, not from an API", async () => {
     const { fetcher } = bundleFetcher();
     const spy = vi.fn(fetcher);
-    await fetchActiveDuaList("ALL", spy as unknown as typeof fetch);
+    await loadDuaBundle(spy as unknown as typeof fetch);
     expect(spy).toHaveBeenCalledWith(duaBundleUrl);
   });
 
-  it("filters by audience and finds a detail without a second request", async () => {
+  it("asks for the file once and has it at hand from then on", async () => {
     const { fetcher, calls } = bundleFetcher();
+    expect(peekDuaBundle()).toBeUndefined();
 
-    await expect(fetchActiveDuaList("KIDS", fetcher)).resolves.toHaveLength(1);
-    await expect(fetchActiveDuaDetail("b", fetcher)).resolves.toMatchObject({ source: "HR. Al-Bukhari 11/126." });
-    await expect(fetchDuaChapters(fetcher)).resolves.toEqual([{ chapter: "Contoh", total: 2, kids: 1 }]);
+    const bundle = await loadDuaBundle(fetcher);
+    await loadDuaBundle(fetcher);
+
+    expect(bundle.items.map((dua) => dua.source)).toEqual(["HR. Al-Bukhari 11/126.", "HR. Al-Bukhari 11/126."]);
+    expect(peekDuaBundle()).toBe(bundle);
     expect(calls()).toBe(1);
-  });
-
-  it("reports a missing doa instead of rendering an empty page", async () => {
-    const { fetcher } = bundleFetcher();
-    await expect(fetchActiveDuaDetail("missing", fetcher)).rejects.toThrow("Doa tidak ditemukan.");
   });
 
   it("does not cache a failed load", async () => {
@@ -102,8 +99,8 @@ describe("static catalogue bundle", () => {
       return { ok: false, json: async () => ({}) };
     }) as unknown as typeof fetch;
 
-    await expect(fetchActiveDuaList("ALL", failing)).rejects.toThrow();
-    await expect(fetchActiveDuaList("ALL", failing)).rejects.toThrow();
+    await expect(loadDuaBundle(failing)).rejects.toThrow();
+    await expect(loadDuaBundle(failing)).rejects.toThrow();
     expect(attempts).toBe(2);
   });
 });

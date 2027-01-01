@@ -1,6 +1,7 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
-const nonBlankText = z.string().refine((value) => value.trim().length > 0, { message: "must not be blank" });
+const nonBlankText = z.string().check(z.refine((value) => value.trim().length > 0, "must not be blank"));
+const count = z.int().check(z.nonnegative());
 
 export const duaAudienceSchema = z.enum(["KIDS", "FAMILY", "ADULT"]);
 export type DuaAudience = z.infer<typeof duaAudienceSchema>;
@@ -12,34 +13,34 @@ export const duaCurationSchema = z.object({
 });
 
 export const duaChunkSchema = z.object({
-  sequence: z.number().int().nonnegative(),
-  arabicStart: z.number().int().nonnegative(),
-  arabicEnd: z.number().int().positive(),
+  sequence: count,
+  arabicStart: count,
+  arabicEnd: z.int().check(z.positive()),
   latinSegment: z.string(),
-  visualGroup: z.number().int().min(1).max(5),
+  visualGroup: z.int().check(z.minimum(1), z.maximum(5)),
 });
 
 export const duaChapterSchema = z.object({
   chapter: nonBlankText,
-  total: z.number().int().nonnegative(),
-  kids: z.number().int().nonnegative(),
+  total: count,
+  kids: count,
 });
 
 export const publicDuaListItemSchema = z.object({
   id: nonBlankText,
   externalId: nonBlankText,
   title: nonBlankText,
-  group: z.string().nullable(),
+  group: z.nullable(z.string()),
   tags: z.array(nonBlankText),
-  curation: duaCurationSchema.nullable().default(null),
+  curation: z._default(z.nullable(duaCurationSchema), null),
 });
 
-export const publicDuaDetailSchema = publicDuaListItemSchema.extend({
+export const publicDuaDetailSchema = z.extend(publicDuaListItemSchema, {
   arabic: nonBlankText,
   latin: nonBlankText,
   translation: nonBlankText,
   source: nonBlankText,
-  chunks: z.array(duaChunkSchema).default([]),
+  chunks: z._default(z.array(duaChunkSchema), []),
 });
 
 export const duaBundleSchema = z.object({
@@ -50,13 +51,11 @@ export const duaBundleSchema = z.object({
 
 export type PublicDuaListItem = z.infer<typeof publicDuaListItemSchema>;
 export type PublicDuaDetail = z.infer<typeof publicDuaDetailSchema>;
-export type DuaChapter = z.infer<typeof duaChapterSchema>;
-export type DuaChunk = z.infer<typeof duaChunkSchema>;
 export type DuaBundle = z.infer<typeof duaBundleSchema>;
 
 export const duaPageSize = 12;
 
-export function paginateDua(items: readonly PublicDuaListItem[], page: number): PublicDuaListItem[] {
+export function paginateDua<Item>(items: readonly Item[], page: number): readonly Item[] {
   return items.slice(page * duaPageSize, (page + 1) * duaPageSize);
 }
 
@@ -71,9 +70,16 @@ export function duaPageCount(itemCount: number): number {
 export const duaBundleUrl = "/content/dua.json";
 
 let bundleRequest: Promise<DuaBundle> | undefined;
+let loadedBundle: DuaBundle | undefined;
 
 export function resetDuaBundleCache(): void {
   bundleRequest = undefined;
+  loadedBundle = undefined;
+}
+
+/** The catalogue when it is already here, so a next page opens without a pause. */
+export function peekDuaBundle(): DuaBundle | undefined {
+  return loadedBundle;
 }
 
 export async function loadDuaBundle(fetcher: typeof fetch = fetch): Promise<DuaBundle> {
@@ -82,31 +88,12 @@ export async function loadDuaBundle(fetcher: typeof fetch = fetch): Promise<DuaB
     if (!response.ok) {
       throw new Error("Daftar doa belum dapat dimuat.");
     }
-    return duaBundleSchema.parse(await response.json());
+    loadedBundle = duaBundleSchema.parse(await response.json());
+    return loadedBundle;
   })().catch((error: unknown) => {
     bundleRequest = undefined;
     throw error;
   });
 
   return bundleRequest;
-}
-
-export async function fetchActiveDuaList(
-  audience: DuaAudience | "ALL" = "ALL",
-  fetcher: typeof fetch = fetch,
-): Promise<PublicDuaListItem[]> {
-  const { items } = await loadDuaBundle(fetcher);
-  return audience === "ALL" ? items : items.filter((item) => item.curation?.audience === audience);
-}
-
-export async function fetchDuaChapters(fetcher: typeof fetch = fetch): Promise<DuaChapter[]> {
-  return (await loadDuaBundle(fetcher)).chapters;
-}
-
-export async function fetchActiveDuaDetail(id: string, fetcher: typeof fetch = fetch): Promise<PublicDuaDetail> {
-  const detail = (await loadDuaBundle(fetcher)).items.find((item) => item.id === id);
-  if (!detail) {
-    throw new Error("Doa tidak ditemukan.");
-  }
-  return detail;
 }

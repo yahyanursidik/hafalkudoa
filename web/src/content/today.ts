@@ -1,4 +1,4 @@
-import { dueDuaIds, sessionsOn, type ProgressState } from "./progress.js";
+import { dailyTargetMet, dueDuaIds, type ChildRecord } from "./progress.js";
 
 /**
  * What to offer when the app opens.
@@ -10,23 +10,29 @@ export type TodayPlan =
   | { readonly kind: "ulangi"; readonly duaId: string; readonly dueCount: number }
   | { readonly kind: "mulai"; readonly duaId: string }
   | { readonly kind: "lanjut"; readonly duaId: string }
+  /** The daily target is met. Rest is part of remembering, so nothing calls. */
+  | { readonly kind: "istirahat"; readonly dueCount: number }
   | { readonly kind: "selesai" };
 
 export function planForToday(
-  progress: ProgressState,
+  child: ChildRecord,
   candidateIds: readonly string[],
   now: Date = new Date(),
 ): TodayPlan {
   const candidates = new Set(candidateIds);
-  const due = dueDuaIds(progress, now).filter((id) => candidates.has(id));
+  const due = dueDuaIds(child, now).filter((id) => candidates.has(id));
 
-  if (due.length > 0 && due[0]) {
+  if (dailyTargetMet(child, now)) {
+    return { kind: "istirahat", dueCount: due.length };
+  }
+
+  if (due[0]) {
     return { kind: "ulangi", duaId: due[0], dueCount: due.length };
   }
 
-  const untouched = candidateIds.find((id) => progress.items[id] === undefined);
+  const untouched = candidateIds.find((id) => child.items[id] === undefined);
   if (untouched) {
-    return Object.keys(progress.items).length === 0
+    return Object.keys(child.items).length === 0
       ? { kind: "mulai", duaId: untouched }
       : { kind: "lanjut", duaId: untouched };
   }
@@ -34,32 +40,26 @@ export function planForToday(
   return { kind: "selesai" };
 }
 
-export type TodayCopy = {
-  readonly kicker: string;
-  readonly headline: string;
-  readonly action: string;
-};
-
-export function copyForPlan(plan: TodayPlan): TodayCopy {
-  if (plan.kind === "ulangi") {
-    return {
-      kicker: "Waktunya mengulang",
-      headline: plan.dueCount === 1 ? "Ada 1 doa untuk diulang." : `Ada ${plan.dueCount} doa untuk diulang.`,
-      action: "Ulangi sekarang",
-    };
+/**
+ * One line for the companion under the house. `label` names the suggested doa,
+ * and `isInRoom` tells where it waits: in a room, or on the shelf of other doa.
+ */
+export function copyForPlan(plan: TodayPlan, label: string, isInRoom = true): string {
+  const where = isInRoom ? "Ruangannya berbingkai kuning." : "Ada di “Doa lain”.";
+  switch (plan.kind) {
+    case "ulangi":
+      return plan.dueCount === 1
+        ? `Waktunya mengulang “${label}”. ${where}`
+        : `Ada ${plan.dueCount} doa untuk diulang. Mulai dari “${label}”. ${where}`;
+    case "mulai":
+      return `Mulai dari “${label}”. ${where}`;
+    case "lanjut":
+      return `Doa berikutnya “${label}”. ${where}`;
+    case "istirahat":
+      return plan.dueCount === 0
+        ? "Latihan hari ini sudah cukup. Saatnya mengamalkan."
+        : `Latihan hari ini sudah cukup. ${plan.dueCount} doa lain boleh diulang besok.`;
+    case "selesai":
+      return "Semua doa di rumah ini sudah dipelajari. Ulangi yang mana saja.";
   }
-
-  if (plan.kind === "mulai") {
-    return { kicker: "Mulai hari ini", headline: "Satu doa untuk dihafal.", action: "Mulai doa pertama" };
-  }
-
-  if (plan.kind === "lanjut") {
-    return { kicker: "Lanjutkan", headline: "Siap menambah satu doa baru.", action: "Belajar doa berikutnya" };
-  }
-
-  return { kicker: "Selesai", headline: "Semua doa di jalur ini sudah dijalani.", action: "Lihat semua doa" };
-}
-
-export function remainingToday(progress: ProgressState, now: Date = new Date()): number {
-  return Math.max(0, progress.settings.dailyTarget - sessionsOn(progress, now));
 }

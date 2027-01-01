@@ -1,0 +1,527 @@
+/* One lesson: the room above, and a paper sheet below that holds one step. */
+.lesson {
+  --arabic-scale: 1;
+  background: var(--room-wall);
+  block-size: 100dvh;
+  min-block-size: 26rem;
+  overflow: hidden;
+}
+
+.lesson[data-arabic-size="small"] { --arabic-scale: 0.86; }
+.lesson[data-arabic-size="large"] { --arabic-scale: 1.2; }
+
+.lesson.has-scene .child-bar { inset: 0 0 auto; position: absolute; }
+
+.step-dots {
+  background: #ffffffd9;
+  border-radius: 1rem;
+  display: inline-flex;
+  gap: 0.4375rem;
+  padding: 0.4375rem 0.6875rem;
+}
+
+.step-dots i {
+  background: #fff;
+  block-size: 0.875rem;
+  border-radius: 0.5rem;
+  box-shadow: inset 0 0 0 0.125rem #7c949d;
+  inline-size: 0.875rem;
+  transition: inline-size var(--dur-slow) var(--ease-out), background-color var(--dur-slow) var(--ease-out);
+}
+
+.step-dots .is-done { background: var(--right); box-shadow: none; }
+.step-dots .is-now { background: var(--child-ink); box-shadow: none; inline-size: 1.875rem; }
+
+.lesson-scene {
+  box-sizing: border-box;
+  flex: 1 1 13.75rem;
+  /* The room runs on behind the strip on top and the round corners of the paper. */
+  margin-block-end: -1.75rem;
+  min-block-size: 13.25rem;
+  overflow: hidden;
+  padding-block: calc(3.5rem + env(safe-area-inset-top)) 1.75rem;
+  position: relative;
+}
+
+/* Light enough to learn in, and dark just before the child lights it. */
+.lesson-scene .picture[data-lamp="0"] .picture-dusk { opacity: 0.12; }
+.lesson[data-step="selesai"] .picture[data-lamp="0"] .picture-dusk { opacity: 0.55; }
+
+.lesson-panel {
+  background: var(--child-paper);
+  border-radius: 1.75rem 1.75rem 0 0;
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block-start: 1rem;
+  padding-inline: var(--edge-start) var(--edge-end);
+  position: relative;
+  z-index: 1;
+}
+
+.lesson:not(.has-scene) .lesson-panel { flex: 1 1 auto; }
+
+.lesson-step {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: 0.75rem;
+  inline-size: 100%;
+  margin-inline: auto;
+  max-inline-size: 40rem;
+  padding-block-end: max(0.875rem, env(safe-area-inset-bottom));
+}
+
+.lesson-step:has(> :is(.lesson-foot, .big-pair)) { padding-block-end: 0; }
+
+.lesson-text { display: grid; gap: 0.5rem; justify-items: center; text-align: center; }
+.lesson-text > p { margin: 0; text-wrap: balance; }
+.lesson-meaning { font-size: 1.375rem; line-height: 1.4; }
+.lesson-latin { font-weight: 700; }
+.page-note { color: var(--child-soft-ink); }
+
+.lesson-feedback { font-weight: 700; margin: 0; min-block-size: 1.4em; text-align: center; }
+
+/* What to press next stays in sight, whatever scrolls behind it. */
+.lesson-foot,
+.big-pair {
+  background: var(--child-paper);
+  box-shadow: 0 -0.625rem 0.625rem var(--child-paper);
+  inset-block-end: 0;
+  margin-block-start: auto;
+  padding-block: 0.375rem max(0.75rem, env(safe-area-inset-bottom));
+  position: sticky;
+}
+
+.lesson-foot { display: flex; gap: 0.625rem; }
+
+.companion-note {
+  align-items: center;
+  background: #eef6fa;
+  border-radius: 1.125rem;
+  box-sizing: border-box;
+  color: var(--child-ink);
+  display: flex;
+  font-size: 1rem;
+  gap: 0.625rem;
+  inline-size: 100%;
+  line-height: 1.4;
+  padding: 0.5rem 0.875rem;
+  text-align: start;
+}
+
+.companion-note p { margin: 0; }
+
+/* ---------- Arabic ---------- */
+
+.arabic {
+  direction: rtl;
+  display: block;
+  font-family: var(--font-arabic);
+  font-size: calc(2.75rem * var(--arabic-scale, 1));
+  line-height: 1.75;
+  margin: 0;
+  text-align: center;
+}
+
+.arabic.is-long { font-size: calc(2.125rem * var(--arabic-scale, 1)); }
+
+.arabic-word {
+  border-radius: 0.625rem;
+  display: inline-block;
+  padding-inline: 0.09em;
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-standard) var(--ease-settle);
+}
+
+.arabic-word.is-dibaca { background: var(--lamp); transform: scale(1.08); }
+.arabic-word.is-dikenal { background: var(--lamp-soft); box-shadow: inset 0 -0.1875rem var(--lamp-deep); }
+
+/* ---------- PAUD ---------- */
+
+.big-pair { display: grid; gap: 0.75rem; grid-template-columns: 1fr 1fr; }
+
+.listen-marks { display: flex; gap: 0.375rem; }
+
+.listen-marks i {
+  block-size: 0.875rem;
+  border: 0.15625rem solid var(--child-ink);
+  border-radius: 50%;
+  box-sizing: border-box;
+  inline-size: 0.875rem;
+  transition: background-color var(--dur-standard) var(--ease-out);
+}
+
+.listen-marks .is-heard { background: var(--child-ink); }
+
+.choices {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 0.625rem;
+  grid-auto-rows: minmax(5.25rem, 1fr);
+  max-block-size: 44rem;
+}
+
+.choice {
+  background: none;
+  border: 0;
+  border-radius: 1.5rem;
+  color: inherit;
+  font: inherit;
+  overflow: hidden;
+  padding: 0;
+  position: relative;
+}
+
+.choice-picture { inset: 0; position: absolute; }
+
+.choice::after {
+  border: 0 solid var(--right);
+  border-radius: inherit;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: border-width var(--dur-standard) var(--ease-settle);
+}
+
+.choice.is-right::after { border-width: 0.4375rem; }
+.choice.is-faded { opacity: 0.3; }
+
+.choice-mark {
+  background: var(--right);
+  block-size: 3.25rem;
+  border-radius: 50%;
+  color: #fff;
+  display: grid;
+  inline-size: 3.25rem;
+  inset-block-start: 0.875rem;
+  inset-inline-end: 0.875rem;
+  place-items: center;
+  position: absolute;
+}
+
+.choice-mark .child-icon { stroke-width: 3.2; }
+
+.choice-plate {
+  align-items: center;
+  background: #fffffff0;
+  border-radius: 1rem;
+  display: grid;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  inset-block: auto 0.5rem;
+  inset-inline: 0.5rem auto;
+  justify-items: center;
+  line-height: 1.2;
+  padding: 0 0.875rem 0.5rem;
+  position: absolute;
+}
+
+.choice-plate .arabic { font-size: 1.875rem; line-height: 1.95; }
+
+/* With a plate beside it, the picture steps aside. Its walls still reach across. */
+.choice:has(> .choice-plate) .choice-picture { inset-inline-start: 46%; }
+
+.assess {
+  background: #eef6fa;
+  border: 0;
+  border-radius: 1.5rem;
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: auto 0 0;
+  min-inline-size: 0;
+  padding: 0.25rem 0.625rem 0.75rem;
+}
+
+.assess legend { float: inline-start; font-size: 1rem; grid-column: 1 / -1; inline-size: 100%; padding: 0.375rem 0 0; text-align: center; }
+
+.assess button,
+.answers button {
+  background: #fff;
+  border: 0;
+  border-radius: 1.125rem;
+  box-shadow: inset 0 -0.25rem var(--child-edge);
+  color: inherit;
+  font: inherit;
+}
+
+.assess button { font-size: 1.0625rem; font-weight: 700; line-height: 1.2; min-block-size: 4rem; padding: 0.375rem 0.25rem 0.625rem; }
+
+/* ---------- SD awal ---------- */
+
+.familiar-note { align-items: center; display: grid; gap: 0.25rem; justify-items: center; }
+.familiar-note b { background: var(--lamp-soft); border-radius: 0.625rem; box-shadow: inset 0 -0.1875rem var(--lamp-deep); padding: 0.0625rem 0.625rem 0.1875rem; }
+
+.parts { display: grid; gap: 0.625rem; list-style: none; margin: 0; padding: 0; }
+
+.part {
+  background: color-mix(in srgb, var(--part) 8%, #fff);
+  border: 0.1875rem solid var(--part);
+  border-radius: 1.375rem;
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.part-side { align-content: space-between; display: grid; gap: 0.25rem; justify-items: center; padding-block: 0.625rem 0.25rem; }
+.part-voice { background: none; block-size: 3rem; box-shadow: none; inline-size: 3rem; padding: 0; }
+
+.part-body {
+  background: none;
+  border: 0;
+  box-sizing: border-box;
+  color: inherit;
+  display: grid;
+  font: inherit;
+  gap: 0.125rem;
+  inline-size: 100%;
+  line-height: 1.35;
+  padding: 0.375rem 0.875rem 0.625rem 0.125rem;
+  text-align: start;
+}
+
+.part .arabic { font-size: calc(2.125rem * var(--arabic-scale, 1)); line-height: 1.7; text-align: right; }
+.part-latin { font-weight: 700; }
+.part-meaning { border-block-start: 0.125rem dotted var(--part); margin-block-start: 0.25rem; padding-block-start: 0.3125rem; }
+.part-hint { color: var(--child-soft-ink); text-decoration: underline dotted; text-underline-offset: 0.2em; }
+
+.part-curtain {
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--part) 30%, #fff) 0 0.75rem, color-mix(in srgb, var(--part) 20%, #fff) 0 1.5rem);
+  block-size: 2.625rem;
+  border-radius: 0.75rem;
+  display: block;
+  margin-block: 0.5rem 0.25rem;
+}
+
+.options { display: grid; gap: 0.5rem; }
+
+.option {
+  align-items: center;
+  background: #fff;
+  border: 0;
+  border-radius: 1.125rem;
+  box-shadow: inset 0 -0.25rem var(--child-edge);
+  color: inherit;
+  display: flex;
+  font: inherit;
+  gap: 0.75rem;
+  line-height: 1.3;
+  min-block-size: 3.5rem;
+  padding: 0.5rem 1rem 0.6875rem;
+  text-align: start;
+}
+
+.option:disabled { background: color-mix(in srgb, var(--part) 14%, #fff); box-shadow: none; cursor: default; opacity: 1; }
+
+.help-levels {
+  background: #e6f0f4;
+  border-radius: 1.125rem;
+  box-sizing: border-box;
+  display: grid;
+  gap: 0.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  inline-size: 100%;
+  padding: 0.25rem;
+}
+
+.help-levels button {
+  background: none;
+  border: 0;
+  border-radius: 0.875rem;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.1;
+  min-block-size: 3.25rem;
+  padding: 0.25rem 0.125rem;
+}
+
+.help-levels button[aria-pressed="true"] { background: var(--lamp); }
+
+.answers { display: grid; gap: 0.625rem; }
+.answers button { display: grid; min-block-size: 4.5rem; padding: 0.5rem 1.125rem 0.75rem; text-align: start; }
+.answers strong { font-size: 1.25rem; }
+
+/* ---------- The lamp ---------- */
+
+.lamp-cord {
+  background: none;
+  block-size: 9.5rem;
+  border: 0;
+  cursor: pointer;
+  inline-size: 4.5rem;
+  inset-block-start: 3.25rem;
+  /* Between the dots and the button on top. */
+  inset-inline-end: 15%;
+  padding: 0;
+  position: absolute;
+  touch-action: none;
+  transform-origin: 50% 0;
+}
+
+.lamp-cord svg { block-size: 100%; display: block; fill: var(--lamp); inline-size: 100%; overflow: visible; stroke: #7a4a2b; stroke-width: 5; }
+.lamp-cord path { d: path("M30 -60V100"); }
+.lamp-cord:disabled { cursor: default; opacity: 1; }
+
+.finish-practice { font-size: 1.25rem; }
+.finish-next { color: var(--child-soft-ink); }
+.lesson[data-mode="paud"] .finish-next { font-size: 1.0625rem; }
+
+/* ---------- Short phones: everything a little closer together ---------- */
+
+@media (max-height: 42rem) and (max-aspect-ratio: 1/1) {
+  .lesson-scene { min-block-size: 10.75rem; }
+  .lesson-panel { padding-block-start: 0.75rem; }
+  .lesson-step { gap: 0.5rem; }
+  .lesson-text { gap: 0.25rem; }
+  .lesson h1 { font-size: 1.375rem; }
+  .lesson-meaning { font-size: 1.25rem; line-height: 1.35; }
+  .arabic { font-size: calc(2.5rem * var(--arabic-scale, 1)); line-height: 1.65; }
+  .arabic.is-long { font-size: calc(1.9375rem * var(--arabic-scale, 1)); }
+  .companion-note { line-height: 1.3; padding-block: 0.375rem; }
+  .big-button { min-block-size: 7rem; }
+  .big-button .child-icon { block-size: 2.75rem; inline-size: 2.75rem; }
+  .help-button { min-block-size: 4rem; }
+  .assess button { min-block-size: 3.5rem; }
+  .answers { gap: 0.5rem; }
+  .answers button { min-block-size: 3.75rem; padding-block: 0.25rem 0.5rem; }
+}
+
+/* ---------- Wider than tall: the room stands beside the paper ---------- */
+
+@media (min-width: 40rem) {
+  .lesson-panel { padding-inline: max(1.5rem, env(safe-area-inset-left)) max(1.5rem, env(safe-area-inset-right)); }
+  .arabic { font-size: calc(3.5rem * var(--arabic-scale, 1)); }
+  .arabic.is-long,
+  .part .arabic { font-size: calc(2.625rem * var(--arabic-scale, 1)); }
+  .lesson-meaning { font-size: 1.625rem; }
+  .companion-note,
+  .assess legend { font-size: 1.125rem; }
+  .assess button { font-size: 1.1875rem; min-block-size: 4.5rem; }
+  .big-button { min-block-size: 9.5rem; }
+}
+
+@media (min-width: 40rem) and (min-aspect-ratio: 1/1), (min-aspect-ratio: 3/2) {
+  .lesson { min-block-size: 20rem; }
+  .lesson.has-scene { flex-direction: row; }
+  .lesson.has-scene .lesson-scene { flex: 1 1 50%; margin: 0 -1.75rem 0 0; padding-block-end: 0; padding-inline-end: 1.75rem; }
+
+  .lesson.has-scene .lesson-panel {
+    border-radius: 1.75rem 0 0 1.75rem;
+    flex: 0 0 min(50%, 36rem);
+    padding-block-start: 4rem;
+    padding-inline-start: 1.5rem;
+  }
+
+  .lesson.has-scene .lesson-step { justify-content: center; }
+  .lesson.has-scene :is(.big-pair, .assess, .lesson-foot) { margin-block-start: 0.5rem; }
+  .lesson:not(.has-scene) .lesson-step { max-inline-size: 60rem; }
+  .choices { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-auto-rows: minmax(9rem, 26rem); }
+  .lesson[data-step="potong"] .parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- A phone on its side: hardly any height, so the pictures get most of it ---------- */
+
+@media (max-height: 30rem) and (min-aspect-ratio: 3/2) {
+  .lesson { font-size: 1.1875rem; min-block-size: 17rem; }
+  .lesson[data-mode="paud"] { font-size: 1.125rem; }
+  .lesson h1 { font-size: 1.375rem; }
+  .lesson-panel { padding-block-start: 0.5rem; }
+  .lesson.has-scene .lesson-scene { min-block-size: 0; }
+  .lesson.has-scene .lesson-panel { flex-basis: 54%; padding-block-start: 3.5rem; padding-inline-start: 1.125rem; }
+  .lesson-step { gap: 0.375rem; }
+  .lesson-text { gap: 0.125rem; }
+  .lesson-meaning { font-size: 1.1875rem; line-height: 1.35; }
+  .arabic { font-size: calc(2.25rem * var(--arabic-scale, 1)); line-height: 1.6; }
+  .arabic.is-long,
+  .part .arabic { font-size: calc(1.75rem * var(--arabic-scale, 1)); line-height: 1.6; }
+  .companion-note,
+  .assess legend { font-size: 1rem; line-height: 1.3; }
+  .companion-note { padding-block: 0.25rem; }
+  .lesson .main-button { min-block-size: 3.25rem; }
+  .lesson .voice-button { block-size: 3.25rem; }
+  .big-button { border-radius: 1.25rem; min-block-size: 6rem; }
+  .big-button :is(.child-icon, .lamp-icon) { block-size: 2.25rem; inline-size: 2.25rem; }
+  .help-button { border-radius: 1.125rem; min-block-size: 3.5rem; padding-block: 0.25rem 0.5rem; }
+  .assess button { font-size: 1.0625rem; min-block-size: 3.25rem; }
+  .lesson-foot,
+  .big-pair { padding-block: 0.25rem max(0.5rem, env(safe-area-inset-bottom)); }
+  .choices { grid-auto-rows: minmax(6rem, 1fr); }
+  .choice-plate { display: flex; font-size: 1rem; gap: 0.5rem; inset-block-end: 0.25rem; inset-inline: 0.25rem; justify-content: center; padding: 0 0.375rem; white-space: nowrap; }
+  .choice-plate .arabic { font-size: 1.375rem; line-height: 1.75; }
+  .choice:has(> .choice-plate) .choice-picture { inset: 0 0 2.25rem; }
+  .choice-mark { block-size: 2.5rem; inline-size: 2.5rem; inset-block-start: 0.5rem; inset-inline-end: 0.5rem; }
+  .answers { gap: 0.375rem; }
+  .answers button { min-block-size: 3.5rem; padding-block: 0.25rem 0.5rem; }
+  .lamp-cord { block-size: 7.5rem; }
+}
+
+@media (max-height: 30rem) and (max-width: 41rem) and (min-aspect-ratio: 3/2) {
+  .choice-plate { font-size: 0.9375rem; gap: 0.25rem; padding-inline: 0.125rem; }
+  .choice-plate .arabic { font-size: 1.25rem; }
+}
+
+@media (max-height: 30rem) and (max-width: 37rem) and (min-aspect-ratio: 3/2) {
+  .choice-plate { font-size: 0.875rem; gap: 0.125rem; }
+  .choice-plate .arabic { font-size: 1.125rem; }
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .lesson-step > * { animation: step-in 420ms var(--ease-out) backwards; }
+  .lesson-step > :nth-child(2) { animation-delay: 70ms; }
+  .lesson-step > :nth-child(3) { animation-delay: 140ms; }
+  .lesson-step > .lesson-foot { animation: none; }
+  .big-button.is-main:not(.is-sounding) { animation: step-in 420ms var(--ease-out) backwards, ready 2.6s 1.2s ease-in-out infinite; }
+  .is-wrong { animation: wrong 420ms ease-in-out !important; }
+  .choice-mark { animation: stamp 420ms var(--ease-settle) backwards; }
+  .lesson-foot .main-button:not(.is-quiet) { animation: stamp-soft 360ms var(--ease-settle); }
+  .lamp-cord:not(.is-pulled) { animation: mv-sway 2.4s ease-in-out infinite alternate; }
+  .lamp-cord.is-pulled { animation: pull 620ms var(--ease-settle); }
+}
+
+/*
+ * While a picture travels, the paper and the bar stay in front of it. Between two
+ * steps the paper slides up over the picture, or back down to show it.
+ */
+.lesson-panel { view-transition-class: paper; view-transition-name: lesson-panel; }
+.lesson .child-bar { view-transition-class: lesson-bar; view-transition-name: lesson-bar; }
+
+::view-transition-new(.paper):only-child { animation: paper-in 420ms cubic-bezier(0.3, 0.9, 0.25, 1) both; }
+::view-transition-old(.paper):only-child { animation: paper-out 220ms ease-in both; }
+
+::view-transition-group(.paper-slide) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.3, 0.9, 0.25, 1);
+  background: var(--child-paper);
+  border-radius: 1.75rem 1.75rem 0 0;
+}
+
+::view-transition-old(.paper-slide),
+::view-transition-new(.paper-slide) {
+  animation-duration: 240ms;
+  block-size: 100%;
+  inline-size: 100%;
+  object-fit: none;
+  object-position: 50% 0;
+  overflow: clip;
+}
+
+@media (min-width: 40rem) and (min-aspect-ratio: 1/1), (min-aspect-ratio: 3/2) {
+  ::view-transition-group(.paper-slide) { border-radius: 1.75rem 0 0 1.75rem; }
+}
+
+@keyframes paper-in { from { opacity: 0; transform: translateY(4rem); } }
+@keyframes paper-out { to { opacity: 0; transform: translateY(3rem); } }
+@keyframes step-in { from { opacity: 0; transform: translateY(0.875rem); } }
+@keyframes ready { 0%, 70%, 100% { transform: none; } 80% { transform: scale(1.03); } 90% { transform: scale(0.995); } }
+@keyframes wrong { 20%, 60% { transform: translateX(-0.5rem); } 40%, 80% { transform: translateX(0.5rem); } }
+@keyframes stamp { from { opacity: 0; transform: scale(0.3) rotate(-18deg); } }
+@keyframes stamp-soft { from { transform: scale(0.96); } }
+@keyframes pull { 35% { transform: translateY(1.75rem); } }

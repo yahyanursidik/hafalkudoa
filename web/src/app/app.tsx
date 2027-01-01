@@ -1,46 +1,72 @@
-import { lazy, Suspense, type ReactNode } from "react";
-import { Refine } from "@refinedev/core";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { AppShell } from "../components/app-shell.js";
-import { HomePage } from "../components/home-page.js";
-import { ProgressProvider } from "../components/progress-provider.js";
-import { appRoutes } from "./routes.js";
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router";
 
-const resources = appRoutes.map((route) => ({
-  name: route.key,
-  meta: { label: route.label, path: route.path },
-}));
+import { ChildGate } from "../child/child-gate.js";
+import { HomePage } from "../child/home-page.js";
+import { LessonPage } from "../child/lesson-page.js";
+import { RoomPage } from "../child/room-page.js";
+import { WelcomePage } from "../child/welcome-page.js";
+import { ProgressProvider, useProgress } from "../components/progress-provider.js";
+import { PictureDefinitions } from "../illustrations/picture.js";
+import { PageGuard } from "./page-guard.js";
+import { ScrollMemory } from "./scroll-memory.js";
+import { movedRoutes, routes } from "./routes.js";
 
-const DuaCatalogPage = lazy(async () => ({ default: (await import("../components/dua-catalog-page.js")).DuaCatalogPage }));
-const DuaDetailPage = lazy(async () => ({ default: (await import("../components/dua-detail-page.js")).DuaDetailPage }));
-const ChildLearningPage = lazy(async () => ({ default: (await import("../components/child-learning-page.js")).ChildLearningPage }));
-const MemorizeSessionPage = lazy(async () => ({ default: (await import("../components/memorize-session-page.js")).MemorizeSessionPage }));
-const ReviewPage = lazy(async () => ({ default: (await import("../components/review-page.js")).ReviewPage }));
-const CompanionPage = lazy(async () => ({ default: (await import("../components/companion-page.js")).CompanionPage }));
+/*
+ * The child's pages ship together, so a tap never waits for the network.
+ * Pages for the companion arrive when they are first opened.
+ */
+const CompanionShell = lazy(async () => ({ default: (await import("../companion/companion-shell.js")).CompanionShell }));
+const CompanionPage = lazy(async () => ({ default: (await import("../companion/companion-page.js")).CompanionPage }));
+const VoicesPage = lazy(async () => ({ default: (await import("../companion/voices-page.js")).VoicesPage }));
+const VoicePage = lazy(async () => ({ default: (await import("../companion/voice-page.js")).VoicePage }));
+const ChildrenPage = lazy(async () => ({ default: (await import("../companion/children-page.js")).ChildrenPage }));
+const SettingsPage = lazy(async () => ({ default: (await import("../companion/settings-page.js")).SettingsPage }));
+const CataloguePage = lazy(async () => ({ default: (await import("../companion/catalogue-page.js")).CataloguePage }));
+const ReaderPage = lazy(async () => ({ default: (await import("../companion/reader-page.js")).ReaderPage }));
 
-function Loading({ children, label }: { readonly children: ReactNode; readonly label: string }) {
-  return <Suspense fallback={<p className="dua-status" role="status">{label}</p>}>{children}</Suspense>;
+/** Settings and recordings belong to a child, so there has to be one. */
+function CompanionGate() {
+  const { child, state } = useProgress();
+  return child && state.isSetUp ? <Outlet /> : <WelcomePage />;
 }
 
 export function App() {
   return (
     <ProgressProvider>
-      <Refine resources={resources} options={{ disableTelemetry: true }}>
-        <BrowserRouter>
-          <Routes>
-            <Route element={<AppShell />}>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/hafalan" element={<Loading label="Menyiapkan jalur hafalan…"><ChildLearningPage /></Loading>} />
-              <Route path="/hafalan/:id" element={<Loading label="Menyiapkan latihan…"><MemorizeSessionPage /></Loading>} />
-              <Route path="/murajaah" element={<Loading label="Menyiapkan ulangan…"><ReviewPage /></Loading>} />
-              <Route path="/doa" element={<Loading label="Memuat daftar doa…"><DuaCatalogPage /></Loading>} />
-              <Route path="/doa/:id" element={<Loading label="Memuat doa…"><DuaDetailPage /></Loading>} />
-              <Route path="/saya" element={<Loading label="Memuat ruang pendamping…"><CompanionPage /></Loading>} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Route>
-          </Routes>
-        </BrowserRouter>
-      </Refine>
+      <PictureDefinitions />
+      <BrowserRouter>
+        <ScrollMemory />
+        <PageGuard>
+          {/* One boundary for every page keeps the old page up until the next one is ready. */}
+          <Suspense fallback={<p className="page-waiting" role="status">Membuka halaman…</p>}>
+            <Routes>
+              <Route element={<ChildGate />}>
+                <Route element={<HomePage />} path={routes.home} />
+                <Route element={<RoomPage />} path={routes.room} />
+                <Route element={<LessonPage />} path={routes.lesson} />
+              </Route>
+              <Route element={<CompanionGate />}>
+                <Route element={<CompanionShell />}>
+                  <Route element={<CompanionPage />} path={routes.companion} />
+                  <Route element={<VoicesPage />} path={routes.voices} />
+                  <Route element={<VoicePage />} path={routes.voice} />
+                  <Route element={<ChildrenPage />} path={routes.children} />
+                  <Route element={<SettingsPage />} path={routes.settings} />
+                </Route>
+              </Route>
+              <Route element={<CompanionShell />}>
+                <Route element={<CataloguePage />} path={routes.catalogue} />
+                <Route element={<ReaderPage />} path={routes.reader} />
+              </Route>
+              {Object.entries(movedRoutes).map(([from, to]) => (
+                <Route element={<Navigate replace to={to} />} key={from} path={from} />
+              ))}
+              <Route element={<Navigate replace to={routes.home} />} path="*" />
+            </Routes>
+          </Suspense>
+        </PageGuard>
+      </BrowserRouter>
     </ProgressProvider>
   );
 }

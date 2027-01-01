@@ -1,42 +1,86 @@
 import { describe, expect, it } from "vitest";
 
+import { getCatalogueDua, listCatalogue } from "../src/content/catalogue.js";
 import { buildChunks } from "../src/content/chunking.js";
 
-const arabic = "بِسْمِ اللهِ الَّذِيْ لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ";
-const latin = "Bismillahil ladzi la yadhurru ma'asmihi syai'un fil ardhi wa la fis sama'i";
+/** Real doa, looked up by their upstream number: the rules only make sense on recited text. */
+function dua(number: string) {
+  const listed = listCatalogue().find((item) => item.externalId === number);
+  if (!listed) {
+    throw new Error(`Doa ${number} is not in the bundle.`);
+  }
+  return getCatalogueDua(listed.id);
+}
+
+function pairs(number: string): [string, string][] {
+  const { arabic, latin } = dua(number);
+  return buildChunks(arabic, latin).map((chunk) => [arabic.slice(chunk.arabicStart, chunk.arabicEnd), chunk.latinSegment]);
+}
 
 describe("memorisation chunks", () => {
-  it("returns offsets that slice back to the untouched Arabic text", () => {
-    const chunks = buildChunks(arabic, latin);
-
-    expect(chunks.length).toBeGreaterThan(1);
-    const rebuilt = chunks.map((chunk) => arabic.slice(chunk.arabicStart, chunk.arabicEnd)).join(" ");
-    expect(rebuilt).toBe(arabic);
+  it("gives every phrase the Latin that says the same words", () => {
+    expect(pairs("1")).toEqual([
+      ["بِاسْمِكَ رَبِّيْ وَضَعْتُ جَنْبِيْ،", "Bismika robbii wa dho'tu janbii,"],
+      ["وَبِكَ أَرْفَعُهُ،", "wa bika arfa'uhu,"],
+      ["إِنْ أَمْسَكْتَ نَفْسِيْ فَارْحَمْهَا،", "in amsakta nafsii farhamhaa,"],
+      ["وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا", "wa in arsaltahaa fahfazhhaa"],
+      ["بِمَا تَحْفَظُ بِهِ", "bimaa tahfazhu bihi"],
+      ["عِبَادَكَ الصَّالِحِيْنَ", "'ibaadakash-sholihiin."],
+    ]);
   });
 
-  it("keeps every chunk non-empty and in sequence", () => {
-    const chunks = buildChunks(arabic, latin);
+  it("keeps a \"laa … illaa\" sentence in one chunk", () => {
+    expect(pairs("128")).toEqual([
+      ["بِسْمِ اللَّهِ،", "Bismillaah,"],
+      ["تَوَكَّلْتُ عَلَى اللَّهِ،", "tawakkaltu 'alallaah,"],
+      ["لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ", "laa haula wa laa quwwata illaa billaah."],
+    ]);
+  });
 
-    chunks.forEach((chunk, index) => {
-      expect(chunk.sequence).toBe(index);
-      expect(chunk.arabicEnd).toBeGreaterThan(chunk.arabicStart);
-      expect(chunk.visualGroup).toBeGreaterThanOrEqual(1);
-      expect(chunk.visualGroup).toBeLessThanOrEqual(5);
+  it("pairs a phrase written out three times with its single \"(3x)\"", () => {
+    expect(pairs("48")).toEqual(
+      expect.arrayContaining([
+        ["اَلْحَمْدُ لِلَّهِ، اَلْحَمْدُ لِلَّهِ، اَلْحَمْدُ لِلَّهِ،", "alhamdulillaah (3x),"],
+        ["اَللَّهُ أَكْبَرُ، اَللَّهُ أَكْبَرُ، اَللَّهُ أَكْبَرُ،", "allaahu akbar (3x),"],
+      ]),
+    );
+  });
+
+  it("does not recite the Indonesian note some texts open with", () => {
+    const { arabic, latin } = dua("209");
+    const [first] = buildChunks(arabic, latin);
+
+    expect(first?.arabicStart).toBeGreaterThan(0);
+    expect(arabic.slice(first?.arabicStart, first?.arabicEnd)).toBe("اَلْحَمْدُ لِلَّهِ");
+  });
+
+  it("loses no word of either script", () => {
+    listCatalogue().forEach((item) => {
+      const { arabic, latin } = getCatalogueDua(item.id);
+      const chunks = buildChunks(arabic, latin);
+      const words = (text: string) => text.split(/\s+/u).filter(Boolean);
+
+      expect(chunks.flatMap((chunk) => words(arabic.slice(chunk.arabicStart, chunk.arabicEnd)))).toEqual(
+        words(arabic.slice(chunks[0]?.arabicStart)),
+      );
+      expect(chunks.flatMap((chunk) => words(chunk.latinSegment))).toEqual(words(latin));
     });
   });
 
-  it("never leaves a single trailing word alone", () => {
-    const nineWords = "واحد اثنان ثلاثة أربعة خمسة ستة سبعة ثمانية تسعة";
-    const chunks = buildChunks(nineWords, "satu dua tiga empat lima enam tujuh delapan sembilan");
+  it("numbers chunks in order and cycles their colour groups", () => {
+    const { arabic, latin } = dua("48");
+    const chunks = buildChunks(arabic, latin);
 
-    expect(chunks).toHaveLength(2);
-    expect(chunks[1]?.latinSegment).toBe("lima enam tujuh delapan sembilan");
+    expect(chunks.map((chunk) => chunk.sequence)).toEqual(chunks.map((_chunk, index) => index));
+    expect(chunks.slice(0, 6).map((chunk) => chunk.visualGroup)).toEqual([1, 2, 3, 4, 5, 1]);
   });
 
-  it("splits the Latin aid alongside the Arabic groups", () => {
-    const chunks = buildChunks("واحد اثنان ثلاثة أربعة خمسة ستة سبعة ثمانية", "satu dua tiga empat lima enam tujuh delapan");
+  it("does not split at all when the Latin is not this text", () => {
+    const { arabic } = dua("1");
+    const chunks = buildChunks(arabic, "satu dua tiga empat lima enam tujuh delapan sembilan sepuluh");
 
-    expect(chunks.map((chunk) => chunk.latinSegment)).toEqual(["satu dua tiga empat", "lima enam tujuh delapan"]);
+    expect(chunks).toHaveLength(1);
+    expect(arabic.slice(chunks[0]?.arabicStart, chunks[0]?.arabicEnd)).toBe(arabic);
   });
 
   it("returns nothing for blank Arabic instead of inventing a chunk", () => {

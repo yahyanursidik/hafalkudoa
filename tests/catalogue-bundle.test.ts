@@ -9,6 +9,7 @@ import {
   listCatalogue,
   parseAudience,
 } from "../src/content/catalogue.js";
+import { buildChunks } from "../src/content/chunking.js";
 import { AppError } from "../src/lib/errors.js";
 
 /**
@@ -39,6 +40,37 @@ describe("shipped catalogue bundle", () => {
         expect(chunk.arabicEnd).toBeGreaterThan(chunk.arabicStart);
         expect(chunk.arabicEnd).toBeLessThanOrEqual(detail.arabic.length);
         expect(detail.arabic.slice(chunk.arabicStart, chunk.arabicEnd).trim().length).toBeGreaterThan(0);
+      });
+    });
+  });
+
+  it("ships the chunks the current rules produce", () => {
+    items.forEach((item) => {
+      const detail = getCatalogueDua(item.id);
+      expect(detail.chunks, `doa ${item.externalId}: run "npm run doa:rechunk"`).toEqual(
+        buildChunks(detail.arabic, detail.latin),
+      );
+    });
+  });
+
+  /**
+   * Read from the shipped text alone, without the chunker's own word lists:
+   * "laa ilaaha" on its own denies what the whole sentence affirms.
+   */
+  it("never ends a chunk between a negation and the illaa that completes it", () => {
+    const pause = /[،,.;:؛\n]/u;
+    const bare = (word: string) => word.replace(/[^\u0621-\u064A]/gu, "");
+    const negation = /^(لا|ولا|فلا|ما|وما|لم|ولم|لن|ولن)$/u;
+    const exception = /^[("]*إ\u0650?لا/u;
+
+    items.forEach((item) => {
+      const { arabic, chunks } = getCatalogueDua(item.id);
+      chunks.slice(0, -1).forEach((chunk) => {
+        const before = arabic.slice(0, chunk.arabicEnd).split(pause).at(-1) ?? "";
+        const after = arabic.slice(chunk.arabicEnd).split(pause)[0] ?? "";
+        const isOpen = before.split(/\s+/u).some((word) => negation.test(bare(word)));
+        const isCompletedLater = after.split(/\s+/u).some((word) => exception.test(word.replace(/[\u0651\u064E]/gu, "")));
+        expect(isOpen && isCompletedLater, `doa ${item.externalId} ends a chunk at "${before.trim()}"`).toBe(false);
       });
     });
   });

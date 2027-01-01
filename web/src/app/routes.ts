@@ -1,51 +1,41 @@
-export type RouteKey = "home" | "memorize" | "review" | "dua" | "profile";
+import type { PlaceId } from "../content/lessons.js";
 
-export type AppRoute = {
-  readonly key: RouteKey;
-  readonly path: string;
-  readonly label: string;
-  readonly title: string;
-  readonly summary: string;
-};
+/** Every page's address, in one place so links and routes cannot drift apart. */
+export const routes = {
+  home: "/",
+  room: "/ruang/:place",
+  lesson: "/hafalan/:id",
+  companion: "/pendamping",
+  voices: "/pendamping/suara",
+  voice: "/pendamping/suara/:id",
+  children: "/pendamping/anak",
+  settings: "/pendamping/pengaturan",
+  catalogue: "/doa",
+  reader: "/doa/:id",
+} as const;
 
-export const appRoutes: readonly AppRoute[] = [
-  {
-    key: "home",
-    path: "/",
-    label: "Beranda",
-    title: "Beranda",
-    summary: "Pilih satu ruang belajar untuk mulai.",
-  },
-  {
-    key: "memorize",
-    path: "/hafalan",
-    label: "Hafalan",
-    title: "Hafalan",
-    summary: "Jalur hafalan anak dimulai dari doa yang sering dipakai.",
-  },
-  {
-    key: "review",
-    path: "/murajaah",
-    label: "Ulangi",
-    title: "Ulangi doa",
-    summary: "Pilih doa yang sudah pernah dibaca untuk diulang.",
-  },
-  {
-    key: "dua",
-    path: "/doa",
-    label: "Doa",
-    title: "Doa",
-    summary: "Daftar doa akan hadir pada tahap berikutnya.",
-  },
-  {
-    key: "profile",
-    path: "/saya",
-    label: "Aku",
-    title: "Aku",
-    summary: "Atur cara belajar yang paling nyaman.",
-  },
-];
+/** Doa a child started outside the six rooms. */
+export const otherRoom = "lain";
 
-export function routeForPath(pathname: string): AppRoute | undefined {
-  return appRoutes.find((route) => route.path === pathname);
+export function roomPath(place: PlaceId | typeof otherRoom): string {
+  return routes.room.replace(":place", place);
 }
+
+export function lessonPath(duaId: string): string {
+  return routes.lesson.replace(":id", encodeURIComponent(duaId));
+}
+
+export function voicePath(duaId: string): string {
+  return routes.voice.replace(":id", encodeURIComponent(duaId));
+}
+
+export function readerPath(duaId: string): string {
+  return routes.reader.replace(":id", encodeURIComponent(duaId));
+}
+
+/** Addresses from before the house. Saved links keep working. */
+export const movedRoutes: Readonly<Record<string, string>> = {
+  "/hafalan": routes.home,
+  "/murajaah": routes.companion,
+  "/saya": routes.companion,
+};

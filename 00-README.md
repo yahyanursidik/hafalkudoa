@@ -4,11 +4,11 @@
 Aplikasi web pendamping hafalan doa dan dzikir sesuai sunnah untuk anak dan keluarga.
 
 Stack:
-- React + TypeScript + Refine Core 5
+- React + TypeScript, UI dan gerak dibuat sendiri tanpa kerangka admin
 - Neon PostgreSQL
 - Vercel
 - Upstream content: eQuran Doa API
-- Audio: **belum digunakan pada versi sekarang**
+- Suara: rekaman pendamping yang disimpan di perangkat, tanpa server
 
 ## Sumber Konten
 Upstream:
@@ -26,6 +26,17 @@ Dokumentasi eQuran menyebut konten doa memiliki:
 ## Prinsip Produk
 **Baca → Ikuti → Ulangi → Kurangi Bantuan → Hafalkan → Murajaah → Amalkan**
 
+Setiap doa membawa anak ke empat momen paham: **kapan** dibaca, apa **arti**nya, bagian mana yang sudah **kenal**, dan **bisa** tanpa contoh.
+
+## Keputusan 1 Januari 2027
+Diambil setelah audit untuk PAUD dan SD awal. Bila dokumen lain berbeda, bagian ini yang berlaku.
+1. Suara boleh ada: hanya rekaman pendamping, disimpan di perangkat itu saja.
+2. Gambar boleh ada: benda dan tempat saja, tanpa orang, hewan, atau maskot.
+3. Jeda potongan, arti per potongan, dan teks yang ditandai diperiksa ustadz/ustadzah sebelum rilis.
+4. Satu aplikasi dengan dua jenjang, PAUD dan SD awal, dipilih pendamping.
+5. Lisensi kode asal diminta ke pemilik repo sebelum rilis.
+6. Refine dilepas.
+
 ## Non-Negotiable
 1. Arabic selalu tersedia.
 2. Tidak ada mode Latin-only.
@@ -33,8 +44,8 @@ Dokumentasi eQuran menyebut konten doa memiliki:
 4. Arti dapat ditampilkan/disembunyikan.
 5. Setiap doa wajib memiliki sumber/referensi dari API eQuran.
 6. Doa tanpa `source_reference` tidak boleh `ACTIVE`.
-7. Tidak ada audio pada fase sekarang.
-8. Tidak ada AI pronunciation scoring.
+7. Suara hanya dari rekaman pendamping di perangkat. Tidak ada suara buatan mesin untuk teks agama, dan rekaman tidak dikirim ke mana pun.
+8. Tidak ada speech recognition atau AI pronunciation scoring.
 9. Konten upstream tidak langsung ditampilkan tanpa import/sync + review.
 10. UI child-first, bukan dashboard SaaS.
 
@@ -52,4 +63,4 @@ Dokumentasi eQuran menyebut konten doa memiliki:
 - `11-ANTI-SLOP-UI.md`
 
 ## MVP
-Mulai dari 15–25 doa inti anak. Jangan tampilkan 228 doa sekaligus kepada anak.
+Jalur anak berisi 24 doa: 12 untuk PAUD dan 12 untuk SD awal, di enam tempat di rumah. Daftar lengkap hanya ada di area pendamping. Jangan tampilkan 228 doa sekaligus kepada anak.
