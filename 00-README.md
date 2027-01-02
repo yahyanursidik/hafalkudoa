@@ -31,7 +31,7 @@ Setiap doa membawa anak ke empat momen paham: **kapan** dibaca, apa **arti**nya,
 ## Keputusan 1 Januari 2027
 Diambil setelah audit untuk PAUD dan SD awal. Bila dokumen lain berbeda, bagian ini yang berlaku.
 1. Suara boleh ada: hanya rekaman pendamping, disimpan di perangkat itu saja.
-2. Gambar boleh ada: benda dan tempat saja, tanpa orang, hewan, atau maskot.
+2. Gambar boleh ada: benda dan tempat saja, tanpa orang, hewan, atau maskot. Tanpa lonceng, palang salib, atau bentuk yang menyerupai keduanya.
 3. Jeda potongan, arti per potongan, dan teks yang ditandai diperiksa ustadz/ustadzah sebelum rilis.
 4. Satu aplikasi dengan dua jenjang, PAUD dan SD awal, dipilih pendamping.
 5. Lisensi kode asal diminta ke pemilik repo sebelum rilis.
@@ -63,4 +63,4 @@ Diambil setelah audit untuk PAUD dan SD awal. Bila dokumen lain berbeda, bagian 
 - `11-ANTI-SLOP-UI.md`
 
 ## MVP
-Jalur anak berisi 24 doa: 12 untuk PAUD dan 12 untuk SD awal, di enam tempat di rumah. Daftar lengkap hanya ada di area pendamping. Jangan tampilkan 228 doa sekaligus kepada anak.
+Jalur anak berisi doa sehari-hari di enam tempat di rumah: 20 untuk PAUD dan 26 untuk SD awal. Hanya satu yang mengajak setiap kali. Daftar lengkap hanya ada di area pendamping. Jangan tampilkan 228 doa sekaligus kepada anak.

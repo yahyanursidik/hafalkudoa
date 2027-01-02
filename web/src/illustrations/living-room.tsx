@@ -225,6 +225,42 @@ export function Jam() {
   );
 }
 
+/** A radio calling out, and a mat laid ready in front of it: the doa after the adzan. */
+export function Adzan() {
+  return (
+    <>
+      <Room wall={wall} floor={floor} />
+      <Sides />
+      <Shadow cx={92} cy={148} rx={58} ry={5} />
+      <path d="M50 138h9v10h-9zM125 138h9v10h-9z" fill="#7a4a2b" />
+      <rect x="40" y="98" width="104" height="43" rx="6" fill="#b97b49" />
+      <path d="M48 107h41v27H48zM95 107h41v27H95z" fill="#c98748" />
+      <path d="M45 102h94" stroke="#e9b97f" strokeWidth="3.5" strokeLinecap="round" />
+      <path d="M83 120h.1M101 120h.1" stroke="#7a4a2b" strokeWidth="6" strokeLinecap="round" />
+      <g className="focal">
+        <path d="M112 50l17-30" stroke="#3b5560" strokeWidth="3.5" strokeLinecap="round" />
+        <circle cx="129.5" cy="19" r="4" fill="#ffd75e" />
+        <path d="M70 51v-5c0-4 3-7 7-7h16c4 0 7 3 7 7v5" stroke="#3b5560" strokeWidth="4.5" fill="none" />
+        <rect x="58" y="49" width="68" height="49" rx="10" fill="#e2573a" />
+        <path d="M107 49h9a10 10 0 0 1 10 10v29a10 10 0 0 1-10 10h-9z" fill="#b93d25" opacity=".45" />
+        <circle cx="80" cy="74" r="16" fill="#fff3dc" />
+        <circle cx="80" cy="74" r="9.5" fill="#14323b" />
+        <circle cx="80" cy="74" r="3.5" fill="#fff3dc" />
+        <rect x="102" y="57" width="18" height="12" rx="3" fill="#a9dcf7" />
+        <path d="M113 57v12" stroke="#e2573a" strokeWidth="2.5" />
+        <path d="M105.5 83h.1M117 83h.1" stroke="#ffd75e" strokeWidth="9" strokeLinecap="round" />
+        <path className="mv-puff" d="M49 63c-5 7-5 15 0 22M135 63c5 7 5 15 0 22" stroke="#1f7a78" strokeWidth="5" fill="none" strokeLinecap="round" />
+        <path className="mv-puff" d="M38 56c-9 12-9 24 0 36M146 56c9 12 9 24 0 36" stroke="#1f7a78" strokeWidth="5" fill="none" strokeLinecap="round" style={{ animationDelay: "450ms" }} />
+      </g>
+      <path d="M44 154l-5-2M40 161l-6-2M36 168l-7-2M32 175l-7-2M140 154l5-2M144 161l6-2M148 168l7-2M152 175l7-2" stroke="#ffd75e" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M46 151h92l17 28H29z" fill="#15632f" />
+      <path d="M49 156h86M37 173h110" stroke="#ffd75e" strokeWidth="3.5" />
+      <path d="M92 159l14 5.5-14 5.5-14-5.5z" fill="#fff3dc" />
+      <path d="M56 164.5h12M116 164.5h12" stroke="#3aa7a2" strokeWidth="5" strokeLinecap="round" />
+    </>
+  );
+}
+
 function Cup({ x, y, fill }: { readonly x: number; readonly y: number; readonly fill: string }) {
   return (
     <g transform={`translate(${x} ${y})`}>

@@ -129,3 +129,33 @@ export function PiringKosong() {
     </>
   );
 }
+
+/** A meal that has already begun: the doa for when Bismillah was forgotten. */
+export function SisaMakan() {
+  return (
+    <>
+      <Room wall={wall} floor={floor}>
+        <Kitchen />
+      </Room>
+      <Table />
+      <g className="focal">
+        <ellipse cx="82" cy="122" rx="60" ry="8" fill="#a8693a" opacity=".5" />
+        <ellipse cx="82" cy="117" rx="58" ry="10.5" fill="#c6d9e1" />
+        <ellipse cx="82" cy="113" rx="58" ry="10.5" fill="#fff" />
+        <ellipse cx="82" cy="113" rx="45" ry="7" fill="#eef4f6" />
+        <path d="M84 113c-7-5-3-11 2-13-5-7 1-15 8-15 15 0 25 11 26 28z" fill="#fffdf3" />
+        <path d="M104 88c9 4 15 13 16 25h-20c7-8 8-16 4-25z" fill="#eadfc0" />
+        <path d="M46 112h.1M54 115h.1M62 111h.1M71 115h.1" stroke="#e4d6ae" strokeWidth="5" strokeLinecap="round" />
+        <path d="M120 112c-2-13 6-21 18-22 3 12-4 22-18 22z" fill="#5fb073" />
+        <g className="mv-say">
+          <path d="M62 78L24 52" stroke="#8ca3ad" strokeWidth="6" strokeLinecap="round" />
+          <ellipse cx="71" cy="84" rx="15" ry="8" fill="#a9bcc5" transform="rotate(34 71 84)" />
+          <path d="M60 78c2-9 11-12 17-8 7 0 10 7 7 13-8 3-18 1-24-5z" fill="#fffdf3" stroke="#eadfc0" strokeWidth="2" />
+        </g>
+      </g>
+      <path d="M154 74h34l-4 48h-26z" fill="#e3f4fb" />
+      <path d="M157 104h28l-1.5 18h-25z" fill="#8fd0f0" />
+      <path d="M160 80l2 34" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" opacity=".85" />
+    </>
+  );
+}

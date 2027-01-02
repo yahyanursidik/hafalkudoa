@@ -54,7 +54,7 @@ export function RoomPage() {
   return (
     <ViewTransition default="none" name={roomScene(place)} share="enter-room">
       <main className="room-page" data-place={place}>
-        <ChildBar end={<span className="round-space" />} start={<HomeLink />}>
+        <ChildBar end={null} start={<HomeLink />}>
           <h1 ref={heading} tabIndex={-1}>{name}</h1>
         </ChildBar>
         {house.status === "loading" && <p className="room-status" role="status">Membuka ruangan…</p>}

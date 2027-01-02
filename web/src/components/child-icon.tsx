@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 
 import type { LampLevel } from "../content/progress.js";
 
-export type ChildIconName = "rumah" | "info" | "kunci" | "suara" | "lanjut" | "ulang" | "cek" | "tutup" | "anak" | "rak" | "mikrofon" | "berhenti";
+export type ChildIconName = "rumah" | "info" | "kunci" | "suara" | "lanjut" | "ulang" | "cek" | "tutup" | "anak" | "rak" | "mikrofon" | "berhenti" | "keluar";
 
 const shapes: Readonly<Record<ChildIconName, string>> = {
   rumah: "M3 11.5 12 4l9 7.5M6 10v10h12V10",
@@ -16,6 +16,7 @@ const shapes: Readonly<Record<ChildIconName, string>> = {
   anak: "M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3 20c.5-3.6 2.8-5.5 6-5.5s5.5 1.9 6 5.5M16 11a3 3 0 1 0-1-5.8M17 14.6c2.2.400 3.6 2.2 4 5.4",
   rak: "M4 20h16M6 20V7h3.5v13M9.5 20V4H13v16M14.5 8.5l3.3-.9L20.5 19",
   mikrofon: "M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3ZM6 11a6 6 0 0 0 12 0M12 17v4M8.5 21h7",
+  keluar: "M13.5 4H6v16h7.5M10.5 12H21M17 8l4 4-4 4",
   berhenti: "M7.5 5.5h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z",
 };
 
@@ -34,8 +35,8 @@ export function LampIcon({ level }: { readonly level: LampLevel }) {
       <g className="lamp-icon-rays">
         <path d="M12 2.5V.8M4.6 5.2 3.3 3.9M19.4 5.2l1.3-1.3" />
       </g>
-      <path className="lamp-icon-shade" d="M6.5 16 9 5.5h6L17.5 16z" />
-      <path className="lamp-icon-stand" d="M12 16v6.5M8 23h8" />
+      <path className="lamp-icon-shade" d="M9.2 18c0-2.6-3.9-3.7-3.9-7.8a6.7 6.7 0 0 1 13.4 0c0 4.1-3.9 5.2-3.9 7.8z" />
+      <path className="lamp-icon-stand" d="M9.6 21.2h4.8M10.9 24.2h2.2" />
     </svg>
   );
 }

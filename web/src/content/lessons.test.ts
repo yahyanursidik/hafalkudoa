@@ -30,10 +30,17 @@ const paths: readonly (readonly [string, readonly Lesson[]])[] = [
 ];
 
 describe.each(paths)("%s path", (_name, path) => {
-  it("offers twelve different doa that the catalogue really holds", () => {
-    expect(path).toHaveLength(12);
-    expect(new Set(path.map((lesson) => lesson.externalId)).size).toBe(12);
+  it("offers different doa that the catalogue really holds", () => {
+    expect(new Set(path.map((lesson) => lesson.externalId)).size).toBe(path.length);
     path.forEach((lesson) => expect(() => catalogueDua(lesson.externalId)).not.toThrow());
+  });
+
+  it("covers the daily round, whichever level a child starts at", () => {
+    // Eating, leaving and entering the house, bathroom, wudhu, sleep, clothes, learning, parents, rain.
+    const daily = ["135", "139", "128", "129", "8", "9", "10", "11", "2", "12", "14", "95", "68", "20"];
+    const offered = new Set(path.map((lesson) => lesson.externalId));
+    expect(daily.filter((externalId) => !offered.has(externalId))).toEqual([]);
+    expect(offered.has("6") || offered.has("7")).toBe(true);
   });
 
   it("gives every room of the house something to learn", () => {
@@ -75,13 +82,13 @@ describe("PAUD questions", () => {
 
 describe("looking up lessons", () => {
   it("keeps the learning order inside a room", () => {
-    expect(lessonsIn("paud", "tidur").map((lesson) => lesson.externalId)).toEqual(["2", "6"]);
-    expect(lessonsIn("sd", "keluarga").map((lesson) => lesson.externalId)).toEqual(["197", "172", "214"]);
+    expect(lessonsIn("paud", "tidur").map((lesson) => lesson.externalId)).toEqual(["2", "6", "14", "12"]);
+    expect(lessonsIn("sd", "keluarga").map((lesson) => lesson.externalId)).toEqual(["197", "95", "189", "191", "68", "134", "172", "214"]);
   });
 
   it("answers per mode, because the two paths differ", () => {
     expect(lessonFor("paud", "135")?.label).toBe("Sebelum makan");
-    expect(lessonFor("sd", "135")).toBeUndefined();
+    expect(lessonFor("sd", "6")).toBeUndefined();
   });
 
   it("uses every picture at least once and no unknown room", () => {

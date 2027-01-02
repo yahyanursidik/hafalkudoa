@@ -24,7 +24,7 @@ eQuran Doa API.
 12. Mobile first.
 13. Child UI is custom: a house with rooms, one step per screen, one main action.
 14. Do not show 228 items at once to children.
-15. Pictures show objects and places only. No people, animals, or mascots.
+15. Pictures show objects and places only. No people, animals, or mascots. Nothing shaped like a bell or a cross, to stay clear of tasyabbuh.
 16. Motion explains what just happened, and stops for "reduce motion".
 17. Anything a child reads is at least 19px; a PAUD child never has to read.
 

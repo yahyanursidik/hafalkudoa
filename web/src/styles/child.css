@@ -109,6 +109,18 @@
   text-decoration: none;
 }
 
+/* The way back says where it goes: a picture alone was easy to miss. */
+.way-out {
+  border-radius: 1.625rem;
+  display: flex;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  gap: 0.375rem;
+  inline-size: auto;
+  line-height: 1;
+  padding-inline: 0.75rem 1rem;
+}
+
 .round-space { flex: none; inline-size: 3.25rem; }
 
 .main-button {
@@ -319,8 +331,11 @@
 }
 
 .home-title h1 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   line-height: 1.1;
-  max-block-size: 2.2em;
   overflow: hidden;
   overflow-wrap: anywhere;
   text-wrap: wrap;
@@ -420,6 +435,10 @@
 }
 
 .room-lamps:empty { display: none; }
+
+/* Five lamps or more still have to leave the picture in sight. */
+.room .room-lamps:has(> :nth-child(5)) { gap: 0.0625rem; }
+.room .room-lamps:has(> :nth-child(5)) .lamp-icon { block-size: 1.125rem; inline-size: 0.9375rem; }
 
 /* The invitation: one yellow frame, never more than one. */
 .is-suggested { position: relative; }
@@ -625,6 +644,8 @@
   padding-block: max(1.5rem, env(safe-area-inset-top)) 0;
 }
 
+.welcome.is-return { padding-block-start: 0; }
+.welcome .child-choices { margin: 0; }
 .welcome .sky-disc { inset-block-start: 1rem; }
 .welcome .sky-cloud.is-first { inset-block-start: 1.75rem; }
 .welcome .sky-cloud.is-second { inset-block-start: 0.5rem; inset-inline-start: 24%; }
@@ -707,6 +728,8 @@
 .welcome-choice small { font-family: var(--font-sans); font-size: 1.0625rem; font-weight: 400; }
 .welcome-picture { display: block; min-block-size: 7.75rem; overflow: hidden; position: relative; }
 .welcome-picture .picture { inset: 0; position: absolute; }
+.welcome-choice.is-current { outline: 0.25rem solid var(--lamp-deep); }
+.welcome-current { font-weight: 700; }
 .welcome-note { color: var(--child-soft-ink); font-size: 1rem; }
 
 /* ---------- Sheets ---------- */
@@ -759,10 +782,40 @@
   justify-content: space-between;
   min-block-size: 4rem;
   padding: 0.5rem 1.125rem;
+  text-align: start;
 }
 
-.child-choice small { font-size: 1rem; font-weight: 400; }
+.child-choice small { flex: none; font-size: 1rem; font-weight: 400; }
 .child-choice[aria-pressed="true"] { background: #fff4c9; border-color: var(--lamp-deep); }
+
+/* ---------- Narrow phones ---------- */
+
+/* A long name still fits beside the way out, and the steps beside the way home. */
+@media (max-width: 26rem) {
+  .home h1 { font-size: 1.1875rem; }
+  .lesson .child-bar { gap: 0.375rem; }
+}
+
+@media (max-width: 24rem) {
+  .lesson .step-dots { gap: 0.25rem; padding-inline: 0.5625rem; }
+  .lesson .step-dots i { block-size: 0.75rem; inline-size: 0.75rem; }
+  .lesson .step-dots .is-now { inline-size: 1.5rem; }
+  .room .room-lamps:has(> :nth-child(8)) { gap: 0; }
+  .room .room-lamps:has(> :nth-child(8)) .lamp-icon { inline-size: 0.8125rem; }
+}
+
+/* Here only the picture of a house still fits. */
+@media (max-width: 21rem) {
+  .lesson .way-out { inline-size: 3.25rem; justify-content: center; padding-inline: 0; }
+  .lesson .way-out span { display: none; }
+}
+
+@media (max-width: 40rem) {
+  /* A full room shows the start of its third row, so a child sees there is more. */
+  .frames[data-count="5"] { grid-auto-rows: minmax(9rem, 13rem); }
+  /* The sky behind the name stays clear. */
+  .home .sky-cloud.is-second { display: none; }
+}
 
 /* ---------- Wider screens ---------- */
 
@@ -810,13 +863,13 @@
   .frames[data-count="1"] { max-inline-size: 34rem; }
   .frames[data-count="2"] { max-inline-size: 56rem; }
   .frames[data-count="4"] { grid-auto-flow: row; grid-auto-rows: minmax(9rem, 20rem); max-inline-size: 54rem; }
-  .frames[data-count="5"] { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); max-inline-size: 72rem; }
+  .frames[data-count="5"] { grid-auto-flow: row; grid-auto-rows: minmax(9rem, 20rem); grid-template-columns: repeat(4, minmax(0, 1fr)); max-inline-size: 72rem; }
 }
 
 /* A phone on its side: the roof rises between the name and the lock, and frames hang in one row. */
 @media (min-aspect-ratio: 1/1) and (max-height: 36rem) {
   .home { min-block-size: 18rem; }
-  .home-title h1 { max-inline-size: 11rem; }
+  .home-title h1 { font-size: 1.1875rem; max-inline-size: 6.5rem; }
   .house { inline-size: min(100% - 5rem, 150dvh); margin-block-start: -2.5rem; }
   .house-rooms { gap: 0.4375rem; grid-auto-rows: minmax(3.5rem, 1fr); padding-block: 0.4375rem; }
   .room-name { font-size: 1.1875rem; line-height: 1.15; padding-block: 0.0625rem 0.125rem; }
@@ -828,6 +881,7 @@
   .room-page:not(:has(.frames[data-count="5"])) { min-block-size: 16rem; }
   .frames { padding-block: 0.25rem max(0.75rem, env(safe-area-inset-bottom)); }
   .frames[data-count="4"] { grid-auto-rows: minmax(9rem, 17rem); grid-template-columns: repeat(4, minmax(0, 1fr)); max-inline-size: 72rem; }
+  .frames[data-count="5"] { grid-auto-rows: minmax(9rem, 13rem); }
 }
 
 @media (min-width: 64rem) and (min-aspect-ratio: 1/1) {

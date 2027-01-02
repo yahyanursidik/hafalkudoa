@@ -5,6 +5,7 @@ import { ChildGate } from "../child/child-gate.js";
 import { HomePage } from "../child/home-page.js";
 import { LessonPage } from "../child/lesson-page.js";
 import { RoomPage } from "../child/room-page.js";
+import { StartPage } from "../child/start-page.js";
 import { WelcomePage } from "../child/welcome-page.js";
 import { ProgressProvider, useProgress } from "../components/progress-provider.js";
 import { PictureDefinitions } from "../illustrations/picture.js";
@@ -46,6 +47,7 @@ export function App() {
                 <Route element={<RoomPage />} path={routes.room} />
                 <Route element={<LessonPage />} path={routes.lesson} />
               </Route>
+              <Route element={<StartPage />} path={routes.start} />
               <Route element={<CompanionGate />}>
                 <Route element={<CompanionShell />}>
                   <Route element={<CompanionPage />} path={routes.companion} />

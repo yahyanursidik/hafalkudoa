@@ -100,10 +100,9 @@ export function Pagi() {
   return (
     <>
       <Room wall={wall} floor={floor}>
-        <g className="mv-ring">
+        <g>
           <Shadow cx={50} cy={60} rx={17} ry={3} />
           <path d="M38 54l-6 7M62 54l6 7" stroke="#7a4a2b" strokeWidth="4" strokeLinecap="round" />
-          <path d="M33 27a9 9 0 0 1 14-8zM67 27a9 9 0 0 0-14-8z" fill="#dca61a" />
           <circle cx="50" cy="40" r="20" fill="#e2573a" />
           <circle cx="50" cy="40" r="15" fill="#fff" />
           <path d="M50 30v10l7 5" stroke="#14323b" strokeWidth="3.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
@@ -171,6 +170,35 @@ export function Baju() {
       <circle cx="84" cy="142" r="2.8" fill="#5f3c20" />
       <Nightstand />
       <Sides />
+    </>
+  );
+}
+
+/** An empty hanger and a full laundry basket: the doa for taking clothes off. */
+export function LepasBaju() {
+  return (
+    <>
+      <Room wall={wall} floor={floor}>
+        <path d="M30 26h108" stroke="#9a633a" strokeWidth="8" strokeLinecap="round" />
+        <path d="M52 30v6M116 30v6" stroke="#7a4a2b" strokeWidth="5" strokeLinecap="round" />
+        <path className="mv-sway" d="M52 38c5 0 5 7 0 8v5M30 66l22-15 22 15z" stroke="#7a4a2b" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path className="mv-sway" d="M116 38c5 0 5 7 0 8v5M94 66l22-15 22 15z" stroke="#7a4a2b" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" style={{ animationDelay: "-1.7s" }} />
+      </Room>
+      <Sides />
+      <Shadow cx={84} cy={163} rx={60} ry={6} />
+      <g className="focal">
+        <g className="mv-hop">
+          <path d="M42 104c2-15 16-20 27-16 7-12 28-12 33-1 13-4 25 4 25 17z" fill="#ffd75e" />
+          <path d="M60 104c3-17 20-25 35-18 9 4 12 11 12 18z" fill="#3aa7a2" />
+          <path d="M74 88c6 5 14 5 20-1" stroke="#fff" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+          <path d="M34 104h100l-10 52a6 6 0 0 1-6 5H50a6 6 0 0 1-6-5z" fill="#e9b97f" />
+          <path d="M39 120h90M42 134h84M45 148h78M58 106l5 54M84 106v54M110 106l-5 54" stroke="#b97b49" strokeWidth="3.5" opacity=".75" />
+          <path d="M34 104h100" stroke="#b97b49" strokeWidth="9" strokeLinecap="round" />
+          <path d="M100 99c10-3 22-1 25 6l4 26-13 3-5-14-2 6c-7 2-12-2-12-8z" fill="#f0735a" />
+          <path d="M113 126l14-4" stroke="#ffd9cf" strokeWidth="4" strokeLinecap="round" />
+        </g>
+      </g>
+      <Nightstand />
     </>
   );
 }
