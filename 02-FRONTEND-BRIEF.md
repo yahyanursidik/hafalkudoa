@@ -11,7 +11,9 @@ UI anak harus tenang, mudah, mobile-first, Arabic-focused, tombol besar, dan tid
 - Vercel
 
 ## Navigation Anak
-Tidak ada tab. Anak berpindah lewat tempat: rumah → ruangan → doa. Satu tombol rumah selalu ada di kiri atas.
+Tidak ada tab. Anak berpindah lewat tempat: rumah → ruangan → doa. Tombol kiri atas selalu jalan keluar: "Rumah" dari ruangan dan pelajaran, "Keluar" dari rumah ke halaman awal untuk memilih anak atau jenjang.
+
+Anak kecil sering mengetuk dua kali. Ketukan beruntun di titik yang sama dihitung satu, supaya tidak ada langkah yang terlompati.
 
 Area pendamping (rekam suara, anak dan jenjang, pengaturan, semua doa) dibuka dengan menahan gambar gembok kira-kira satu detik. Keyboard dan pembaca layar membukanya langsung.
 

@@ -9,7 +9,7 @@ function Panels() {
       <rect x="64" y="22" width="72" height="122" fill="#1f7a78" />
       <rect x="74" y="33" width="52" height="42" rx="5" fill="#9fd6f4" />
       <path d="M78 68l20-31M88 72l12-18" stroke="#fff" strokeWidth="4" opacity=".55" strokeLinecap="round" />
-      <path d="M100 33v42M74 54h52" stroke="#1f7a78" strokeWidth="5" />
+      <path d="M100 33v42" stroke="#1f7a78" strokeWidth="5" />
       <rect x="74" y="88" width="52" height="44" rx="5" fill="#35a09c" />
       <path d="M122 22h14v122h-14z" fill="#0f4f50" opacity=".35" />
       <circle cx="126" cy="83" r="5.5" fill="#ffd75e" />
@@ -63,7 +63,23 @@ export function MasukRumah() {
   );
 }
 
-/** Family sandals and a swinging bell: the salam at the door. */
+/** Two speech bubbles without a face: one from the doorstep, one from inside. */
+function Greeting() {
+  return (
+    <g className="focal">
+      <g className="mv-say">
+        <path d="M12 20h28a14 14 0 0 1 14 14v8a14 14 0 0 1-14 14h-2l3 15-17-15H12A14 14 0 0 1-2 42v-8a14 14 0 0 1 14-14z" fill="#fff" stroke="#e2573a" strokeWidth="4" strokeLinejoin="round" />
+        <path d="M11 33h30M11 43h19" stroke="#e2573a" strokeWidth="5" strokeLinecap="round" />
+      </g>
+      <g className="mv-say" style={{ animationDelay: "1.3s" }}>
+        <path d="M94 30h34a14 14 0 0 1 14 14v8a14 14 0 0 1-14 14h-5l-17 15 3-15H94a14 14 0 0 1-14-14v-8a14 14 0 0 1 14-14z" fill="#1f7a78" stroke="#fff" strokeWidth="4" strokeLinejoin="round" />
+        <path d="M95 43h32M95 53h21" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
+      </g>
+    </g>
+  );
+}
+
+/** Family sandals, a greeting and its answer: the salam at the door. */
 export function Salam() {
   return (
     <>
@@ -75,23 +91,12 @@ export function Salam() {
       <g transform="translate(64 0) scale(.34 1) translate(-64 0)">
         <Panels />
       </g>
-      <path d="M26 22h24" stroke="#7a4a2b" strokeWidth="5" strokeLinecap="round" />
-      <g className="focal">
-        <g className="mv-bell" style={{ transformOrigin: "28px 24px" }}>
-          <path d="M28 24v10" stroke="#7a4a2b" strokeWidth="3" />
-          <circle cx="28" cy="67" r="5" fill="#b93a1a" />
-          <path d="M28 32c10 0 14 9 14 18 0 7 3 9 5 13H9c2-4 5-6 5-13 0-9 4-18 14-18z" fill="#dca61a" />
-          <path d="M28 32c10 0 14 9 14 18 0 7 3 9 5 13H33c3-9 2-22-5-31z" fill="#b8860b" opacity=".45" />
-          <path d="M19 52c0-6 2-11 5-13" stroke="#fff" strokeWidth="3" opacity=".7" fill="none" strokeLinecap="round" />
-          <path d="M8 62h40" stroke="#b8860b" strokeWidth="4" strokeLinecap="round" />
-        </g>
-        <path className="mv-puff" d="M2 40l-7-5M0 52h-9M5 29l-5-7" stroke="#b93a1a" strokeWidth="4" strokeLinecap="round" />
-      </g>
       <Mat />
       <Sandals x={30} y={160} color="#15632f" strap="#fff" />
       <Sandals x={82} y={161} color="#a92b8c" strap="#fff" size={0.9} />
       <Sandals x={124} y={163} color="#216ee1" size={0.66} />
       <Sandals x={176} y={160} color="#2b3b7c" />
+      <Greeting />
     </>
   );
 }
@@ -148,7 +153,7 @@ function Wheel({ x }: { readonly x: number }) {
       <circle cx={x} cy="146" r="17" fill="#22343c" />
       <circle cx={x} cy="146" r="9" fill="#d6e3e8" />
       <g className="mv-wheel" style={{ transformOrigin: `${x}px 146px` }}>
-        <path d={`M${x} 139v14M${x - 7} 146h14`} stroke="#7f98a3" strokeWidth="3.5" strokeLinecap="round" />
+        <path d={`M${x} 146v-8M${x} 146l7 4M${x} 146l-7 4`} stroke="#7f98a3" strokeWidth="3.5" strokeLinecap="round" />
       </g>
     </>
   );

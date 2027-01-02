@@ -14,7 +14,7 @@ Core loop:
 - Siswa sekolah Islam/TPQ
 
 ## Jenjang
-Pendamping memilih jenjang untuk setiap anak dan bisa menggantinya kapan saja. Catatan hafalan tidak hilang.
+Pendamping memilih jenjang untuk setiap anak dan bisa menggantinya kapan saja lewat "Keluar" di rumah. Catatan hafalan tidak hilang.
 
 | | PAUD | SD awal |
 |---|---|---|
@@ -108,7 +108,7 @@ Contoh interval: hari yang sama → besok → 3 hari → 7 hari → 14 hari → 
 ## Learning Path
 Anak tidak melihat seluruh katalog. Jalurnya adalah satu rumah dengan enam tempat: kamar tidur, ruang keluarga, kamar mandi, ruang makan, pintu depan, dan halaman. Hanya satu ruangan yang mengajak setiap hari, dan ajakan berhenti setelah target harian tercapai.
 
-Doa masuk dan keluar masjid belum ada di data, jadi tempat "masjid" menunggu sumber yang disetujui.
+Doa masuk dan keluar masjid belum ada di data, jadi tempat "masjid" menunggu sumber yang disetujui. Doa bercermin dan doa sesudah belajar juga belum ada di data; keduanya tidak ditulis sendiri.
 
 ## Out of Scope MVP
 Suara dari server, AI, teacher dashboard, leaderboard, social, stiker atau skor, hitungan hari berturut-turut, full 228 item child browse.

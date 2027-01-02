@@ -4,6 +4,9 @@ import type { ReactNode } from "react";
  * Shapes shared by several pictures. Every picture is drawn on a 200 × 176
  * sheet; walls and floors run far past its edges, so the same drawing fills a
  * small room in the house and a wide banner above a lesson.
+ *
+ * Two shapes stay out of every picture, because they belong to other faiths:
+ * nothing looks like a bell (so lamps are round), and no bars cross in a window.
  */
 
 export function Room({ wall, floor, children }: { readonly wall: string; readonly floor: string; readonly children?: ReactNode }) {
@@ -44,7 +47,7 @@ export function Window({
         <rect width={width} height={height} fill={sky} />
         {children}
       </svg>
-      <path d={`M${x + width / 2} ${y}v${height}M${x} ${y + height * 0.56}h${width}`} stroke="#fff" strokeWidth="3.5" />
+      <path d={`M${x + width / 2} ${y}v${height}`} stroke="#fff" strokeWidth="3.5" />
       <path d={`M${x - 9} ${y + height + 7}h${width + 18}`} stroke="#eadfc8" strokeWidth="6" strokeLinecap="round" />
     </>
   );
@@ -112,15 +115,32 @@ export function LampLight({ x, y }: { readonly x: number; readonly y: number }) 
   return <circle className="lamp-glow" cx={x} cy={y} r="92" fill="url(#lamp-light)" />;
 }
 
+/** A round shade: a dome on a cord would look like a bell. */
+function Globe({ x, y, r }: { readonly x: number; readonly y: number; readonly r: number }) {
+  return (
+    <>
+      <circle className="lamp-shade" cx={x} cy={y} r={r} />
+      <path
+        d={`M${x - r * 0.9} ${y - r * 0.42}q${r * 0.9} ${r * 0.34} ${r * 1.8} 0M${x - r} ${y}q${r} ${r * 0.42} ${r * 2} 0M${x - r * 0.88} ${y + r * 0.46}q${r * 0.88} ${r * 0.38} ${r * 1.76} 0`}
+        stroke="#7a4a2b"
+        strokeWidth={r * 0.1}
+        opacity=".3"
+        fill="none"
+      />
+      <path d={`M${x - r * 0.62} ${y - r * 0.1}q${r * 0.04}-${r * 0.38} ${r * 0.36}-${r * 0.54}`} stroke="#fff" strokeWidth={r * 0.17} opacity=".75" fill="none" strokeLinecap="round" />
+    </>
+  );
+}
+
 export function PendantLamp({ x, drop, size = 1 }: { readonly x: number; readonly drop: number; readonly size?: number }) {
+  const y = drop - 5 * size;
   return (
     <>
       <LampLight x={x} y={drop + 8} />
       <g className="mv-pendant" style={{ transformOrigin: `${x}px -60px` }}>
-        <path d={`M${x}-260V${drop - 18 * size}`} stroke="#7a4a2b" strokeWidth="3.5" />
-        <path className="lamp-bulb" d={`M${x - 8 * size} ${drop}a${8 * size} ${8 * size} 0 0 0 ${16 * size} 0z`} />
-        <path className="lamp-shade" d={`M${x - 26 * size} ${drop}c0-${14 * size} ${11 * size}-${23 * size} ${26 * size}-${23 * size}s${26 * size} ${9 * size} ${26 * size} ${23 * size}z`} />
-        <path d={`M${x - 15 * size} ${drop - 6 * size}c1-${6 * size} ${5 * size}-${10 * size} ${10 * size}-${11 * size}`} stroke="#fff" strokeWidth={3 * size} opacity=".65" fill="none" strokeLinecap="round" />
+        <path d={`M${x}-260V${y - 17 * size}`} stroke="#7a4a2b" strokeWidth="3.5" />
+        <Globe x={x} y={y} r={18 * size} />
+        <path d={`M${x - 6 * size} ${y - 18 * size}h${12 * size}`} stroke="#7a4a2b" strokeWidth={5 * size} strokeLinecap="round" />
       </g>
     </>
   );
@@ -153,11 +173,10 @@ export function GardenLamp({ x, base = 172, top = 62 }: { readonly x: number; re
   return (
     <>
       <LampLight x={x} y={top + 16} />
-      <path d={`M${x} ${base}V${top + 28}`} stroke="#3b5560" strokeWidth="6" />
+      <path d={`M${x} ${base}V${top + 30}`} stroke="#3b5560" strokeWidth="6" />
       <path d={`M${x - 8} ${base}h16`} stroke="#3b5560" strokeWidth="6" strokeLinecap="round" />
-      <path className="lamp-shade" d={`M${x - 14} ${top + 30}l-3-26h34l-3 26z`} />
-      <path d={`M${x - 20} ${top + 5}h40l-9-11h-22z`} fill="#3b5560" />
-      <path d={`M${x - 15} ${top + 31}h30`} stroke="#3b5560" strokeWidth="5" strokeLinecap="round" />
+      <Globe x={x} y={top + 14} r={17} />
+      <path d={`M${x - 9} ${top + 32}h18`} stroke="#3b5560" strokeWidth="6" strokeLinecap="round" />
     </>
   );
 }
@@ -166,9 +185,8 @@ export function WallLamp({ x, y }: { readonly x: number; readonly y: number }) {
   return (
     <>
       <LampLight x={x + 14} y={y + 14} />
-      <path d={`M${x - 8} ${y}h22v6`} stroke="#7a4a2b" strokeWidth="5" fill="none" strokeLinecap="round" />
-      <path className="lamp-shade" d={`M${x} ${y + 6}h28l-5 28h-18z`} />
-      <path d={`M${x - 4} ${y + 8}h36l-8-11h-20z`} fill="#7a4a2b" />
+      <path d={`M${x + 14} ${y + 44}v-12M${x + 4} ${y + 46}h20`} stroke="#7a4a2b" strokeWidth="5" strokeLinecap="round" />
+      <Globe x={x + 14} y={y + 16} r={15} />
     </>
   );
 }

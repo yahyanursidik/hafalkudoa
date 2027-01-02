@@ -28,8 +28,7 @@
   transition: opacity 900ms var(--ease-out);
 }
 
-.lamp-shade,
-.lamp-bulb {
+.lamp-shade {
   fill: var(--lamp-off);
   transition: fill 500ms var(--ease-out);
 }
@@ -45,12 +44,10 @@
 
 .picture[data-lamp="1"] .picture-dusk { opacity: 0.06; }
 .picture[data-lamp="1"] .lamp-shade { fill: var(--lamp-soft); }
-.picture[data-lamp="1"] .lamp-bulb { fill: #fff8dc; }
 .picture[data-lamp="1"] .lamp-glow { opacity: 0.4; transform: scale(0.72); }
 
 .picture[data-lamp="2"] .picture-dusk { opacity: 0; }
 .picture[data-lamp="2"] .lamp-shade { fill: var(--lamp); }
-.picture[data-lamp="2"] .lamp-bulb { fill: #fff8dc; }
 .picture[data-lamp="2"] .lamp-glow { opacity: 0.62; transform: scale(1); }
 
 /* The room that calls stands in daylight, even before its lamp is lit. */
@@ -64,7 +61,7 @@
 /* ---------- Motion ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) :is(.mv-sway, .mv-sway-low, .mv-pop, .mv-milk, .mv-lid, .mv-gift-light, .mv-puff, .mv-beat, .mv-ripple, .mv-splash, .mv-hop, .mv-step, .mv-float, .mv-rain, .mv-steam, .mv-drip, .mv-leaf, .mv-shine, .mv-bump, .mv-flash) {
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) :is(.mv-sway, .mv-sway-low, .mv-pop, .mv-say, .mv-milk, .mv-lid, .mv-gift-light, .mv-puff, .mv-beat, .mv-ripple, .mv-splash, .mv-hop, .mv-step, .mv-float, .mv-rain, .mv-steam, .mv-drip, .mv-leaf, .mv-shine, .mv-bump, .mv-flash) {
     transform-box: fill-box;
   }
 
@@ -76,7 +73,6 @@
   :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-steam { animation: mv-steam 3.3s ease-in-out infinite; }
   :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-spin-slow { animation: mv-turn 26s linear infinite; }
   :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-sunbeam { animation: mv-sunbeam 5s ease-in-out infinite alternate; }
-  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-ring { animation: mv-ring 4s ease-in-out infinite; transform-origin: 50px 60px; }
   :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-page { animation: mv-page 5.5s cubic-bezier(0.5, 0, 0.4, 1) infinite; transform-origin: 92px 140px; }
   :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-beat { animation: mv-beat 2.4s ease-in-out infinite; transform-origin: center; }
   :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-pop { animation: mv-pop 3.6s var(--ease-settle) infinite; transform-origin: 50% 100%; }
@@ -96,7 +92,7 @@
   :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-hop { animation: mv-hop 3.2s var(--ease-in-out) infinite; transform-origin: 50% 100%; }
   :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-milk { animation: mv-milk 2.6s ease-in-out infinite alternate; transform-origin: center; }
   :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-shine { animation: mv-shine 3.4s ease-in-out infinite; }
-  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-bell { animation: mv-bell 2.6s ease-in-out infinite; }
+  :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-say { animation: mv-say 2.6s var(--ease-settle) infinite; transform-origin: 50% 100%; }
   :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-wheel { animation: mv-turn 900ms linear infinite; }
   :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-bump { animation: mv-bump 620ms ease-in-out infinite alternate; }
   :is(.is-moving, .wakes:hover, .wakes:focus-visible, .wakes:active) .mv-road { animation: mv-road 900ms linear infinite; }
@@ -120,11 +116,6 @@
 }
 @keyframes mv-turn { to { transform: rotate(360deg); } }
 @keyframes mv-sunbeam { from { opacity: 0.28; } to { opacity: 0.5; } }
-@keyframes mv-ring {
-  0%, 62%, 100% { transform: rotate(0); }
-  66%, 74%, 82% { transform: rotate(-7deg); }
-  70%, 78%, 86% { transform: rotate(7deg); }
-}
 @keyframes mv-page {
   0%, 30% { transform: scaleX(1); }
   52% { transform: scaleX(0.02) skewY(-7deg); }
@@ -159,7 +150,7 @@
 }
 @keyframes mv-milk { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
 @keyframes mv-shine { 0%, 100% { opacity: 0; transform: translateX(-4px); } 45% { opacity: 1; } 80% { opacity: 0; transform: translateX(34px); } }
-@keyframes mv-bell { 0%, 100% { transform: rotate(0); } 15%, 45% { transform: rotate(13deg); } 30%, 60% { transform: rotate(-13deg); } 75% { transform: rotate(6deg); } }
+@keyframes mv-say { 0%, 45%, 100% { transform: none; } 15% { transform: translateY(-5px) scale(1.1); } }
 @keyframes mv-bump { from { transform: translateY(0); } to { transform: translateY(-2.2px); } }
 @keyframes mv-road { to { stroke-dashoffset: 60; } }
 @keyframes mv-rain { from { opacity: 0; transform: translate(4px, -12px); } 25%, 70% { opacity: 1; } to { opacity: 0; transform: translate(-9px, 27px); } }

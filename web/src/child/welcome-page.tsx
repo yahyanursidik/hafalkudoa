@@ -3,14 +3,8 @@ import { startTransition, useState } from "react";
 import { HomeScreenNote } from "../components/home-screen-note.js";
 import { useProgress } from "../components/progress-provider.js";
 import { usePage } from "../components/use-page.js";
-import { learningModes, modeNames, type LearningMode, type PictureId } from "../content/lessons.js";
 import { Roof, Sky, skyAt } from "../illustrations/house-frame.js";
-import { Picture } from "../illustrations/picture.js";
-
-const choices: Readonly<Record<LearningMode, { readonly picture: PictureId; readonly about: string }>> = {
-  paud: { picture: "makan", about: "Belajar dari suara dan gambar. Pendamping yang membacakan." },
-  sd: { picture: "buku", about: "Mulai membaca sendiri, sepotong demi sepotong." },
-};
+import { LevelChoices } from "./level-choices.js";
 
 /** The companion answers one question, and the house opens. */
 export function WelcomePage() {
@@ -47,25 +41,9 @@ export function WelcomePage() {
           </label>
 
           <h2 id="welcome-level">Anak belajar di jenjang apa?</h2>
-          <ul aria-labelledby="welcome-level" className="welcome-choices">
-            {learningModes.map((mode) => (
-              <li key={mode}>
-                <button
-                  className="welcome-choice wakes"
-                  onClick={() => startTransition(() => setUp(name, mode))}
-                  type="button"
-                >
-                  <span className="welcome-picture"><Picture id={choices[mode].picture} /></span>
-                  <span className="welcome-about">
-                    <strong>{modeNames[mode].name} <small>{modeNames[mode].ages}</small></strong>
-                    <span>{choices[mode].about}</span>
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
+          <LevelChoices labelledBy="welcome-level" onChoose={(mode) => startTransition(() => setUp(name, mode))} />
           <p className="welcome-note">
-            Jenjang bisa diganti kapan saja di area pendamping: tekan dan tahan gambar gembok di rumah.
+            Jenjang bisa diganti kapan saja: ketuk “Keluar” di rumah untuk kembali ke halaman ini.
             Nama dan catatan hanya disimpan di perangkat ini.
           </p>
         </div>

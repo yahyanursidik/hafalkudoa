@@ -17,7 +17,6 @@ export function Roof({ isBright }: { readonly isBright: boolean }) {
       />
       <circle cx="180" cy="40" r="16" fill="#fff3dc" />
       <circle className={isBright ? "attic is-bright" : "attic"} cx="180" cy="40" r="11" />
-      <path d="M180 29v22M169 40h22" stroke="#fff3dc" strokeWidth="3" />
     </svg>
   );
 }

@@ -2,17 +2,15 @@ import { ViewTransition } from "react";
 import { Link } from "react-router";
 
 import { lessonPath, otherRoom, roomPath } from "../app/routes.js";
-import { ChildBar } from "../components/child-bar.js";
+import { ChildBar, ExitLink } from "../components/child-bar.js";
 import { ChildIcon, LampIcon } from "../components/child-icon.js";
 import { HoldLock } from "../components/hold-lock.js";
-import { useProgress } from "../components/progress-provider.js";
 import { usePage } from "../components/use-page.js";
 import { lessonsIn, placeIds, placeNames, type Lesson, type PlaceId } from "../content/lessons.js";
 import { copyForPlan } from "../content/today.js";
 import { Roof, Sky, skyAt, Yard } from "../illustrations/house-frame.js";
 import { Picture } from "../illustrations/picture.js";
 import { useChild } from "./child-gate.js";
-import { ChildSwitcher } from "./child-switcher.js";
 import { lampOfRoom, type HouseDua } from "./house.js";
 import { duaScene, roomScene } from "./scenes.js";
 import { useHouse, type HouseState } from "./use-house.js";
@@ -88,7 +86,6 @@ function GroundNote({ state }: { readonly state: HouseState }) {
 
 export function HomePage() {
   const child = useChild();
-  const { state } = useProgress();
   const house = useHouse(child);
   const heading = usePage("Rumah");
   const isReady = house.status === "ready";
@@ -106,8 +103,8 @@ export function HomePage() {
           end={<HoldLock />}
           start={
             <div className="home-title">
+              <ExitLink />
               <h1 ref={heading} tabIndex={-1}>{child.name ? `Rumah ${child.name}` : "Rumah Doa"}</h1>
-              {state.children.length > 1 && <ChildSwitcher />}
             </div>
           }
         />

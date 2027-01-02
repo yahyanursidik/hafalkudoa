@@ -43,7 +43,7 @@ come from one file that ships with the app.
 | `web/src/child` | the house, its rooms, and the PAUD and SD awal lesson steps |
 | `web/src/companion` | recording studio, children, settings, catalogue, reader |
 | `web/src/content` | the rules, free of any browser code and covered by tests: paths, steps, scheduling, familiar words |
-| `web/src/illustrations` | six places and 23 pictures, drawn as SVG |
+| `web/src/illustrations` | six places and 26 pictures, drawn as SVG |
 | `web/src/voice` | recording, storage, and playback |
 | `web/src/styles` | tokens, styles, and every motion |
 | `web/offline` | the service worker, and the build step that lists its files |
@@ -169,12 +169,16 @@ needed by the authoring commands (`doa:sync`, `doa:curate-apply`, `doa:chunks`,
 
 ## Rumah Doa
 
-A companion picks a level once. After that the child moves through a place instead of a menu: house → room → doa.
+A companion picks a level once. After that the child moves through a place instead of a menu: house → room → doa. The
+button at the top left always leads one place back out.
 
 **House** (`/`) — six places on one screen. At most one of them invites: a review that is due, or else the next doa on
 the path. Once the day's target is met, nothing invites (`web/src/content/today.ts`).
 
 **Room** (`/ruang/:place`) — the doa of that place as picture frames, each with its lamp.
+
+**Start** (`/mulai`) — outside the house again, behind "Keluar": who is learning, and at which level. Changing the level
+keeps the record.
 
 **Lesson** (`/hafalan/:id`) — one step per screen. Which steps appear depends on how well the doa sits
 (`web/src/content/lesson-flow.ts`):
@@ -184,9 +188,10 @@ the path. Once the day's target is met, nothing invites (`web/src/content/today.
 | PAUD | listen three times, when, same words or meaning, can you, lamp | listen once, when, can you, lamp | can you, lamp |
 | SD awal | start, tap for the meaning, match, less help, how was it, lamp | match, less help, how was it, lamp | less help, how was it, lamp |
 
-The two paths, 12 doa each, are in `web/src/content/lessons.ts`: place, picture, short label, and the sentence that says
-when a doa is read. For SD awal the translation is cut to match the chunks. Joined together the cuts must equal the
-catalogue translation letter for letter, and a test fails when they do not.
+The two paths, 20 doa for PAUD and 26 for SD awal, are in `web/src/content/lessons.ts`: place, picture, short label, and
+the sentence that says when a doa is read. Both cover the daily round, from waking up to going to sleep, and a test keeps
+it that way. For SD awal the translation is cut to match the chunks. Joined together the cuts must equal the catalogue
+translation letter for letter, and a test fails when they do not.
 
 ### Scheduling
 
@@ -213,9 +218,15 @@ its first practice and shines once it is memorised. Forgetting can dim a lamp, n
 
 ### Pictures and motion
 
-Pictures answer "when is this doa read?" with objects and places only. All motion is CSS, with React's
+Pictures answer "when is this doa read?" with objects and places only, and none of them has the shape of a bell or a
+cross. All motion is CSS, with React's
 `<ViewTransition>` between pages, and it stops when the device asks for reduced motion. The letters are Andika,
 Scheherazade New, and Fredoka under the SIL Open Font License (`web/public/lisensi-huruf.txt`) and ship with the app.
+
+### Eager taps
+
+Small hands tap twice. Taps in quick succession on one spot count as one, so no step is skipped and no page opens by
+accident. The way home answers even while a page is still moving in (`web/src/app/eager-taps.ts`).
 
 ### Privacy
 

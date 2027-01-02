@@ -3,6 +3,7 @@ import type { PlaceId } from "../content/lessons.js";
 /** Every page's address, in one place so links and routes cannot drift apart. */
 export const routes = {
   home: "/",
+  start: "/mulai",
   room: "/ruang/:place",
   lesson: "/hafalan/:id",
   companion: "/pendamping",

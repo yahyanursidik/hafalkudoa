@@ -24,7 +24,7 @@ Children, progress, target, reading level, content selection.
 320px mobile, RTL, large Arabic, accessibility, slow network, error states.
 
 ## F7 — Rumah Doa
-Dua jenjang, enam tempat, 24 doa bergambar, langkah belajar PAUD dan SD awal, area pendamping dengan rekaman suara, catatan per anak, dan pemakaian penuh tanpa internet.
+Dua jenjang, enam tempat, jalur doa sehari-hari bergambar (20 untuk PAUD, 26 untuk SD awal), langkah belajar PAUD dan SD awal, area pendamping dengan rekaman suara, catatan per anak, dan pemakaian penuh tanpa internet.
 
 Masih perlu orang, bukan kode:
 - ustadz/ustadzah memeriksa jeda potongan, arti per potongan, kalimat "kapan dibaca", dan teks yang ditandai;

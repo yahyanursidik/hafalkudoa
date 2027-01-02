@@ -11,9 +11,14 @@ perbaikan tanpa fitur baru menaikkan versi patch.
 
 - Rumah Doa: satu rumah dengan enam tempat menggantikan tab. Hanya satu ruangan
   yang mengajak, dan ajakannya berhenti setelah target harian tercapai.
-- Dua jenjang, PAUD dan SD awal, masing-masing 12 doa dengan langkah belajarnya
-  sendiri. Pendamping memilih jenjang dan bisa menggantinya tanpa kehilangan catatan.
-- Gambar bergerak untuk enam tempat dan 23 saat membaca doa. Isinya benda dan
+- Dua jenjang, PAUD (20 doa) dan SD awal (26 doa), dengan langkah belajarnya
+  sendiri. Keduanya memuat doa sehari-hari dari bangun sampai tidur: kamar mandi,
+  wudhu, baju, makan, keluar dan masuk rumah, serta doa untuk orang tua. Jenjang SD
+  juga memuat bacaan setelah adzan. Pendamping memilih jenjang dan bisa menggantinya
+  tanpa kehilangan catatan.
+- Halaman awal di `/mulai`, dibuka lewat "Keluar" di rumah, untuk memilih anak atau
+  jenjang. Tombol kembali kini bertuliskan tujuannya.
+- Gambar bergerak untuk enam tempat dan 26 saat membaca doa. Isinya benda dan
   tempat saja. Masuk ruangan, kertas latihan, kata yang dibaca, dan lampu yang
   menyala juga bergerak. Semuanya diam bila perangkat meminta "kurangi gerakan".
 - Rekaman suara pendamping per doa. Tombol Dengar memutarnya sambil menyalakan
@@ -29,6 +34,12 @@ perbaikan tanpa fitur baru menaikkan versi patch.
 
 ### Diperbaiki
 
+- Lonceng pada gambar "Memberi salam" diganti balon ucapan. Lampu kubah, bel jam
+  weker, dan palang jendela juga digambar ulang supaya tidak menyerupai lonceng atau
+  salib.
+- Ketukan "Rumah" langsung dijawab walaupun ruangan masih bergerak masuk.
+- Ketukan beruntun di titik yang sama dihitung satu. Sebelumnya ketukan kedua bisa
+  melompati langkah, menutup arti yang baru dibuka, atau membuka doa lain di katalog.
 - Potongan hafalan kini memasangkan Arab dengan Latin yang benar. Sebelumnya
   149 dari 179 doa yang dipotong menampilkan Latin milik potongan lain.
 - Potongan tidak lagi berhenti di tengah kalimat "laa … illaa" (sebelumnya
@@ -47,7 +58,7 @@ perbaikan tanpa fitur baru menaikkan versi patch.
 - Aplikasi yang dipasang tidak lagi dikunci tegak.
 - React Router 8, TypeScript 7, Vite 8.4, Vitest 5, ESLint 10, dan semua paket lain
   ke versi terbaru. Node.js minimal menjadi 22.22.
-- JavaScript utama turun dari 546 kB ke 402 kB (124 kB setelah dikompresi), dan
+- JavaScript utama turun dari 546 kB ke 414 kB (125 kB setelah dikompresi), dan
   halaman pendamping dimuat terpisah.
 - `npm run doa:rechunk` membangun ulang potongan di dalam bundle tanpa database.
 
@@ -60,10 +71,12 @@ perbaikan tanpa fitur baru menaikkan versi patch.
 
 ### Verifikasi
 
-- Lint, typecheck (TypeScript 7 dan 6), dan build lulus; 159 test dalam 24 file lulus.
-- 60 layar diperiksa dengan axe pada delapan ukuran, dari 320×568 sampai 1180×820,
-  tegak dan mendatar. Tidak ada isi yang melebar keluar layar. Dua ukuran di
-  antaranya juga diperiksa di mesin Safari.
+- Lint, typecheck (TypeScript 7 dan 6), dan build lulus; 180 test dalam 25 file lulus.
+- 71 layar anak diperiksa dengan axe pada delapan ukuran, dari 320×568 sampai
+  1180×820, tegak dan mendatar, dan dua di antaranya juga di mesin Safari. 11 layar
+  pendamping diperiksa pada dua ukuran ponsel. Tidak ada isi yang melebar keluar layar.
+- Ketukan ganda diuji pada 15 tombol di mesin Chrome dan Safari, dengan dan tanpa
+  gerakan.
 - Pembaruan dari versi lama, koreksi isi, dan pemakaian tanpa jaringan diperiksa
   langsung di Chrome; tanpa jaringan juga di mesin Safari.
 
